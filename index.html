@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Things To Do</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#30372e;font:16px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}main{max-width:680px;margin:auto;padding:56px 16px}header,section>div,form,li{display:flex;align-items:center;gap:10px}header,section>div{justify-content:space-between}header{margin-bottom:26px}h1{font-size:30px;letter-spacing:-1.4px;margin:0}h2{font-size:18px;margin:0;overflow-wrap:anywhere}section{background:white;border:1px solid #dedfd7;border-radius:16px;padding:20px;margin:12px 0}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:8px 12px;background:#eef1ea;color:#40503b;flex:none}header button,form button{background:#455c40;color:white}form{margin-top:12px}input[type=text]{min-width:0;flex:1;padding:9px;border:1px solid #d5d8ce;border-radius:8px}ul{padding:0;list-style:none;margin:0}li{border-bottom:1px solid #eeeee8;padding:9px 0}label{display:flex;align-items:center;gap:9px;overflow-wrap:anywhere;min-width:0;flex:1}input[type=checkbox]{width:19px;height:19px;accent-color:#455c40;flex:none}input:checked+span{text-decoration:line-through;color:#74766f}li button{background:none;color:#73766f;font-size:13px}button:focus-visible,input:focus-visible{outline:3px solid #87a87c}#notice{color:#904121}
+header{flex-wrap:wrap}nav{display:flex;gap:6px}nav button{font-size:14px}nav button:last-child{background:#e7eae1;color:#394532}dialog{width:min(440px,calc(100% - 32px));border:1px solid #dedfd7;border-radius:16px;padding:20px;color:inherit}dialog::backdrop{background:#242a2455}dialog header{margin-bottom:12px}dialog li{flex-wrap:wrap}dialog li input{flex-basis:100%!important}button:disabled{opacity:.4}dialog footer{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+#calendar{display:block}#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}#days button{padding:6px 0;white-space:pre-line}#days [aria-pressed=true]{background:#455c40;color:white}.arrows{display:flex;gap:4px}#create form{flex-wrap:wrap}select{font:inherit;padding:6px;border:1px solid #d5d8ce;background:white;border-radius:8px}
+[hidden]{display:none!important}#days>span{text-align:center;font-size:13px;color:#73766f}#days button{min-height:36px}
+
+html{overflow-y:scroll}
+@supports(scrollbar-gutter:stable){html{overflow-y:auto;scrollbar-gutter:stable}}
+:root{--ink:#473e36;--paper:#fffbed;--pink:#ffbec8;--mint:#a5e9db}
+body{color:var(--ink);background-color:#fff0e5;background-image:radial-gradient(#92764e22 .65px,transparent .8px);background-size:5px 5px}
+main{box-sizing:border-box;max-width:716px;margin:32px auto;padding:36px clamp(16px,5vw,52px) 48px;background:var(--paper);box-shadow:0 3px 22px #795f3820;border-radius:3px 7px 4px 3px}
+main>header{align-items:flex-start;gap:16px;margin:0 0 22px}
+h1{display:flex;align-items:center;gap:14px;width:100%;line-height:1.05}
+.smile{width:clamp(34px,7vw,52px);flex:none;transform:rotate(9deg)}
+nav button,nav button:last-child{border:1px solid #d8cbb5;background:transparent;color:var(--ink);border-radius:16px;font-weight:550}
+#calendar{border:1px solid #f0d6ba;border-radius:12px 9px 15px 8px;background:#fffefa;margin:0 0 28px;padding:16px}
+#month{font-size:18px}#calendar button,.arrows button{background:transparent;color:var(--ink)}
+#days button{min-height:34px;padding:0;font-variant-numeric:tabular-nums}
+#days [aria-pressed=true]{color:var(--ink);background:radial-gradient(ellipse 17px 15px at center,#ffe36c 94%,transparent 100%);font-weight:750}
+#groups section{background:#fffefa;border:1px solid #eddcc7;border-radius:16px;padding:12px clamp(12px,3vw,20px);margin:12px 0;box-shadow:0 2px 6px #795f3809}
+#groups section>div{gap:8px}#groups h2{font-size:18px}
+.arrows button{padding:5px 9px}.arrows .open-task{border-radius:50%;background:#c9f4e9;font-size:20px;line-height:1}
+#groups li{border:0;min-height:44px;padding:4px 0}
+#groups input[type=checkbox]{appearance:none;background:var(--mint);border:1px solid #85bfb3;border-radius:48% 53% 46% 51%;display:grid;place-content:center;cursor:pointer}
+#groups input[type=checkbox]:checked:after{content:"";width:8px;height:4px;border-left:1.8px solid #31594f;border-bottom:1.8px solid #31594f;transform:translateY(-1px) rotate(-45deg)}
+#groups form button,#create form button:not([type]){background:#42665c}#groups input[type=text]{background:#fffdf6}dialog{background:var(--paper)}
+@media(max-width:720px){main{margin:0 auto;min-height:100vh;box-shadow:none}body{background:var(--paper)}}
+@media(max-width:420px){main{padding:24px 16px}#calendar{padding:12px}.arrows{gap:0}}
+.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%}
+.calendar-toolbar nav{margin-inline-start:auto}
+.month-controls{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.month-controls button{width:32px;height:36px;padding:0;background:transparent;color:var(--ink);font-size:22px}
+#month{font-variant-numeric:tabular-nums}
+main>header{margin-bottom:12px}
+#calendar{width:100%;padding:clamp(12px,2.5vw,16px);margin:0 0 24px}
+#days{margin:0;gap:4px;align-items:stretch;justify-content:normal}
+@media(max-width:440px){
+  .month-controls{gap:0}.month-controls button{width:24px}
+  #month{font-size:15px}
+  .calendar-toolbar nav{gap:4px}.calendar-toolbar nav button{font-size:13px;padding:8px 6px}
+}
+.arrows{align-items:center}.arrows .grip{width:44px;height:44px;display:grid;place-items:center;touch-action:none;cursor:grab;color:#81715d}
+#groups .moving{background:#fff9e2}.moving .grip{cursor:grabbing}
+#groups.sorting{user-select:none;overflow-anchor:none}
+#groups.sorting section{transition:transform 170ms ease-out}
+#groups.sorting .moving{position:relative;z-index:1;transition:none;box-shadow:0 5px 14px #795f381a}
+@media(prefers-reduced-motion:reduce){#groups.sorting section{transition:none}}
+#groups:empty::after{content:"＋ 카테고리를 눌러 첫 카테고리를 만들어 보세요.";display:block;text-align:center;padding:24px 0;color:#685f55;font-size:14px}
+.wordmark{display:block;width:clamp(178px,46vw,290px);max-width:calc(100% - 66px);height:auto;fill:#201d19}
+#days .holiday{color:#9b403e}#days small{display:block;font-size:10px;line-height:1.3;overflow-wrap:anywhere}
+#days button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;min-width:0;min-height:39px}
+#days button[aria-pressed=true]{background:transparent}
+#days .numeral{display:grid;place-items:center;width:31px;height:29px;border-radius:48% 53% 47% 51%}
+#days [aria-pressed=true] .numeral{background:#ffe36c}
+#days .markers{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;width:100%;line-height:1.1;font-size:11px}
+#days small{white-space:normal;line-height:1.2}
+.ui-icon{display:block;flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.calendar-toolbar button,.arrows .open-task,#groups li>button{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.calendar-toolbar nav .ui-icon{width:16px;height:16px}
+.arrows .open-task{width:32px;height:32px;padding:0}
+#groups li>button{width:36px;height:36px;padding:0}
+@media(max-width:390px){.calendar-toolbar nav button{padding-inline:5px;font-size:12px}.month-controls{gap:0}}
+dialog .icon-trigger{display:inline-flex;align-items:center;gap:10px;background:#fffdf6;color:var(--ink);border:1px solid #aea99b;border-radius:10px;padding:9px 12px;font-size:20px}
+.icon-trigger::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:rotate(45deg)}
+.icon-dialog{background:#fffcf4;border:0;border-radius:24px;padding:20px;max-height:80vh;overflow:auto;box-shadow:0 8px 32px #453b302b}
+.icon-dialog header{margin:0}.icon-dialog h3{margin:16px 0 6px;font-size:13px;color:#685f55}
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:4px}
+.icon-grid button{border:1px solid transparent;border-radius:12px;background:transparent;padding:0;min-height:44px;font-size:22px}
+.icon-grid button:hover{background:#f0eee4}.icon-grid button[aria-pressed=true]{background:#c9f4e9;border-color:#42665c}
+#add{background:#ffe2db;border-color:#ffbfb4;color:#773f3a}
+#settings{background:#efe5ff;border-color:#d7c4f1;color:#614779}
+#groups form button,#create form button:not([type]),#commit{background:#b8efe2;color:#24574e}
+#groups h2,#groups li label span{min-width:0;overflow-wrap:anywhere}
+input[type=text]:focus{outline:3px solid #c8f478;outline-offset:1px;border-color:#80ad28;caret-color:#4b691c}
+#days .saturday{color:#426ab0}#days .sunday,#days .holiday{color:#b74456}
+</style>
+<main><header><h1 aria-label="Things To Do"><svg class="wordmark" viewBox="0 0 297 55" aria-hidden="true"><path fill="#ee746c" transform="translate(2 2)" fill-rule="evenodd" d="M0 3L27 2 26 7 17 8 16 40 9 41 10 8 0 9Z"/><path fill="#ee746c" transform="translate(32 2)" fill-rule="evenodd" d="M2 1L8 0 8 18Q23 7 24 23L23 40 17 41 18 24Q18 16 8 23L7 41 1 41Z"/><path fill="#ee746c" transform="translate(59 2)" fill-rule="evenodd" d="M3 14L9 13 8 40 2 41Z M3 3Q12 -1 10 8L3 9Z"/><path fill="#ee746c" transform="translate(72 2)" fill-rule="evenodd" d="M2 15L8 14 8 19Q22 7 24 23L23 40 17 41 18 24Q18 16 8 24L7 41 1 41Z"/><path fill="#ee746c" transform="translate(99 2)" fill-rule="evenodd" d="M18 14L24 13 23 38Q23 55 5 50L5 46Q18 49 17 37C-4 45 -4 12 12 14Q15 14 18 16Z M12 19C5 19 5 34 12 34Q18 34 18 23 17 19 12 19Z"/><path fill="#ee746c" transform="translate(126 2)" fill-rule="evenodd" d="M19 15L18 20Q7 16 8 23Q9 25 14 27C27 34 16 46 2 40L3 35Q17 40 15 33Q14 31 8 29C-4 24 3 10 19 15Z"/><path fill="#28aaa6" transform="translate(161 2)" fill-rule="evenodd" d="M0 3L27 2 26 7 17 8 16 40 9 41 10 8 0 9Z"/><path fill="#28aaa6" transform="translate(191 2)" fill-rule="evenodd" d="M13 13C30 11 28 41 12 41 -3 42 -4 15 13 13Z M12 18C6 19 7 37 13 36 20 35 19 17 12 18Z"/><path fill="#a078d5" transform="translate(230 2)" fill-rule="evenodd" d="M2 2C36 -2 38 42 1 41Z M10 8L9 35C26 34 27 10 10 8Z"/><path fill="#a078d5" transform="translate(263 2)" fill-rule="evenodd" d="M13 13C30 11 28 41 12 41 -3 42 -4 15 13 13Z M12 18C6 19 7 37 13 36 20 35 19 17 12 18Z"/></svg><svg class="smile" aria-hidden="true" viewBox="0 0 60 56" fill="none"><path d="M51 28c0 14-10 22-24 21C13 48 5 39 6 26 7 13 17 6 30 7c14 1 23 10 21 21Z" fill="#ffdf62"/><g stroke="#705331" stroke-linecap="round" stroke-width="3"><path d="m20 21 .3 2m15-3 .2 2M16 30q12 17 25-2"/></g></svg></h1><div class="calendar-toolbar"><div class="month-controls"><button id="prev" aria-label="이전 달"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><strong id="month"></strong><button id="next" aria-label="다음 달"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div><nav><button id="add"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>카테고리</button><button id="settings"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6m5 0h7M3 17h10m5 0h3"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>카테고리 설정</button></nav></div></header><section id="calendar" aria-label="월간 캘린더"><div id="days"></div></section><div id="groups"></div><p id="notice" role="status"></p></main>
+<dialog id="create" aria-labelledby="createTitle"><h2 id="createTitle">카테고리 추가</h2><form><input type="text" aria-label="새 카테고리 이름" placeholder="카테고리 이름" required><button>추가</button><button type="button" class="cancel">취소</button></form></dialog>
+<dialog id="manage" aria-labelledby="manageTitle"><h2 id="manageTitle">카테고리 설정</h2><ul></ul><footer><button class="cancel">취소</button><button id="commit">저장</button></footer></dialog>
+<template id="category"><section><div><h2></h2><span class="arrows"><button class="open-task" aria-expanded="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="grip" title="끌어서 이동 · 키보드 ↑ ↓"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="1.75" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.75" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.75" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.75" fill="currentColor" stroke="none"/></svg></button></span></div><ul></ul><form hidden><input type="text" placeholder="할 일 적기" required><button>추가</button></form></section></template>
+<template id="task"><li><label><input type="checkbox"><span></span></label><button aria-label="할 일 삭제" title="삭제"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15M9 6.5v-2h6v2m-9 0 .9 13h10.2l.9-13M10 10v6m4-6v6"/></svg></button></li></template>
+<script>
+const key='personal-todo-v1';
+const groups=document.querySelector('#groups');
+const notice=document.querySelector('#notice');
+let data=[];
+try{
+  const saved=localStorage.getItem(key);
+  if(saved) data=JSON.parse(saved);
+}catch{notice.textContent='저장한 목록을 불러올 수 없어요.'}
+let selected=new Date();
+function dayKey(date){
+  return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+}
+function shifted(date,delta){
+  return new Date(date.getFullYear(),date.getMonth(),date.getDate()+delta,12);
+}
+const iconGroups={
+  '일상':'📌:핀 🏠:집 🛒:장보기 🧹:청소 🧺:빨래 🍽️:식사 ☕:커피 🐾:반려동물',
+  '일과 공부':'💼:업무 📚:책 📝:메모 💻:컴퓨터 🎓:학습 📅:일정 📞:전화 💡:아이디어',
+  '건강':'🌿:휴식 🏃:달리기 ❤️:건강 💧:물 🧘:명상 🚴:자전거 🏊:수영 😴:수면',
+  '취미':'🎨:미술 🎵:음악 📷:사진 🎮:게임 🎬:영화 🧶:뜨개질 🌱:원예 ✨:영감',
+  '돈과 약속':'💰:돈 💳:카드 🧾:영수증 🏦:은행 🎁:선물 🎂:생일 🤝:약속 ✈️:여행'
+};
+const defaults={'오늘 할 일':'📌','건강':'🌿','장보기':'🛒','입금':'💰'};
+// Older previews stored the untouched starter list as four ordinary categories.
+const starterNames=Object.keys(defaults);
+const untouchedStarter=data.length===starterNames.length && data.every((group,index)=>
+  !group.userCreated && group.name===starterNames[index] && group.items.length===0 &&
+  (!group.emoji || group.emoji===defaults[group.name]));
+if(untouchedStarter)data=[];
+for(const group of data){
+  group.emoji??=defaults[group.name]??'📌';
+  for(const item of group.items)item.date??=dayKey(selected);
+}
+const iconDialog=document.createElement('dialog');
+iconDialog.className='icon-dialog';
+iconDialog.setAttribute('aria-labelledby','icon-title');
+iconDialog.innerHTML='<header><h2 id="icon-title">카테고리 아이콘</h2><button type="button">닫기</button></header>';
+document.body.append(iconDialog);
+iconDialog.querySelector('button').onclick=()=>iconDialog.close();
+let applyIcon;
+for(const [label,entries] of Object.entries(iconGroups)){
+  const heading=document.createElement('h3');
+  heading.textContent=label;
+  const grid=document.createElement('div');
+  grid.className='icon-grid';
+  for(const entry of entries.split(' ')){
+    const [emoji,name]=entry.split(':');
+    const option=document.createElement('button');
+    option.type='button';
+    option.textContent=emoji;
+    option.setAttribute('aria-label',name);
+    option.title=name;
+    option.onclick=()=>{applyIcon(emoji);iconDialog.close()};
+    grid.append(option);
+  }
+  iconDialog.append(heading,grid);
+}
+function picker(value,onChange){
+  const trigger=document.createElement('button');
+  trigger.type='button';
+  trigger.className='icon-trigger';
+  trigger.setAttribute('aria-haspopup','dialog');
+  function display(emoji){
+    trigger.value=emoji;
+    trigger.textContent=emoji;
+    trigger.setAttribute('aria-label','카테고리 아이콘 선택, 현재 '+emoji);
+  }
+  display(value);
+  trigger.onclick=()=>{
+    applyIcon=emoji=>{display(emoji);onChange(emoji)};
+    let selected;
+    for(const option of iconDialog.querySelectorAll('.icon-grid button')){
+      const active=option.textContent===trigger.value;
+      option.setAttribute('aria-pressed',String(active));
+      if(active)selected=option;
+    }
+    iconDialog.showModal();
+    selected?.focus();
+  };
+  return trigger;
+}
+const annualHolidays={
+  '01-01':'신정','03-01':'삼일절','05-01':'노동절','05-05':'어린이날',
+  '06-06':'현충일','07-17':'제헌절','08-15':'광복절','10-03':'개천절',
+  '10-09':'한글날','12-25':'성탄절'
+};
+const yearlyHolidays={
+  2026:{'02-16':'설 연휴','02-17':'설날','02-18':'설 연휴','03-02':'대체공휴일',
+    '05-24':'부처님오신날','05-25':'대체공휴일','06-03':'지방선거일','08-17':'대체공휴일',
+    '09-24':'추석 연휴','09-25':'추석','09-26':'추석 연휴','10-05':'대체공휴일'},
+  2027:{'02-06':'설 연휴','02-07':'설날','02-08':'설 연휴','02-09':'대체공휴일',
+    '05-03':'대체공휴일','05-13':'부처님오신날','07-19':'대체공휴일','08-16':'대체공휴일',
+    '09-14':'추석 연휴','09-15':'추석','09-16':'추석 연휴','10-04':'대체공휴일',
+    '10-11':'대체공휴일','12-27':'대체공휴일'}
+};
+function chooseDate(date){
+  selected=date;
+  renderCalendar(date);
+  groups.replaceChildren();
+  data.forEach(appendGroup);
+}
+function renderCalendar(date){
+  const markers=new Map();
+  for(const group of data){
+    for(const dateKey of new Set(group.items.map(item=>item.date))){
+      if(!markers.has(dateKey))markers.set(dateKey,[]);
+      markers.get(dateKey).push(group.emoji);
+    }
+  }
+  const days=document.querySelector('#days');
+  days.replaceChildren();
+  document.querySelector('#month').textContent=date.toLocaleDateString('ko-KR',{year:'numeric',month:'long'});
+  for(const name of '월화수목금토일'){
+    const label=document.createElement('span');
+    if(name==='토')label.classList.add('saturday');
+    if(name==='일')label.classList.add('sunday');
+    label.textContent=name;
+    days.append(label);
+  }
+  const first=new Date(date.getFullYear(),date.getMonth(),1,12);
+  const last=new Date(date.getFullYear(),date.getMonth()+1,0).getDate();
+  for(let number=1;number<=last;number++){
+    const day=shifted(first,number-1);
+    const button=document.createElement('button');
+    if(day.getDay()===6)button.classList.add('saturday');
+    if(day.getDay()===0)button.classList.add('sunday');
+    if(number===1)button.style.gridColumnStart=String((first.getDay()+6)%7+1);
+    const numeral=document.createElement('span');
+    numeral.className='numeral';
+    numeral.textContent=number;
+    button.append(numeral);
+    const icons=markers.get(dayKey(day)) || [];
+    if(icons.length){
+      const strip=document.createElement('span');
+      strip.className='markers';
+      strip.setAttribute('aria-hidden','true');
+      for(const icon of icons.slice(0,4).concat(icons.length>4?['+']:[])){
+        const mark=document.createElement('span');
+        mark.textContent=icon;
+        strip.append(mark);
+      }
+      button.append(strip);
+    }
+    const holidays=yearlyHolidays[day.getFullYear()];
+    const key=dayKey(day).slice(5);
+    const holiday=holidays && (holidays[key] || annualHolidays[key]);
+    if(holiday){
+      const caption=document.createElement('small');
+      caption.textContent=holiday;
+      button.append(caption);
+      button.classList.add('holiday');
+    }
+    button.setAttribute('aria-label',[day.toLocaleDateString('ko-KR',{dateStyle:'full'}),holiday,icons.length && '할 일이 있는 카테고리 '+icons.length+'개'].filter(Boolean).join(' '));
+    button.setAttribute('aria-pressed',String(number===date.getDate()));
+    button.onclick=()=>chooseDate(day);
+    days.append(button);
+  }
+}
+function moveMonth(delta){
+  const end=new Date(selected.getFullYear(),selected.getMonth()+delta+1,0,12);
+  end.setDate(Math.min(selected.getDate(),end.getDate()));
+  chooseDate(end);
+}
+document.querySelector('#prev').onclick=()=>moveMonth(-1);
+document.querySelector('#next').onclick=()=>moveMonth(1);
+function save(){
+  renderCalendar(selected);
+  try{localStorage.setItem(key,JSON.stringify(data));notice.textContent=''}
+  catch{notice.textContent='이 브라우저에서는 변경 사항을 저장할 수 없어요.'}
+}
+function appendTask(list,group,item){
+  const row=document.querySelector('#task').content.firstElementChild.cloneNode(true);
+  const check=row.querySelector('input');
+  check.checked=item.done;
+  row.querySelector('span').textContent=item.text;
+  check.onchange=()=>{item.done=check.checked;save()};
+  row.querySelector('button').onclick=()=>{
+    group.items.splice(group.items.indexOf(item),1);
+    row.remove();
+    save();
+  };
+  list.append(row);
+}
+function appendGroup(group){
+  const section=document.querySelector('#category').content.firstElementChild.cloneNode(true);
+  const heading=section.querySelector('h2');
+  const field=section.querySelector('form input');
+  const list=section.querySelector('ul');
+  function showName(){
+    heading.textContent=group.emoji+' '+group.name;
+    field.setAttribute('aria-label',group.name+'에 할 일 적기');
+  }
+  showName();
+  const toggle=section.querySelector('.open-task');
+  const form=section.querySelector('form');
+  toggle.setAttribute('aria-label',group.name+' 할 일 입력 열기 또는 닫기');
+  function setOpen(open){
+    form.hidden=!open;
+    toggle.setAttribute('aria-expanded',String(open));
+    if(open)field.focus();
+    else toggle.focus();
+  }
+  toggle.onclick=()=>setOpen(form.hidden);
+  field.onkeydown=event=>{
+    if(event.key==='Escape')setOpen(false);
+  };
+  const grip=section.querySelector('.grip');
+  grip.setAttribute('aria-label',group.name+' 순서 변경, 위아래 방향키로 이동');
+  function move(to){
+    const from=data.indexOf(group);
+    if(to===from || to<0 || to>=data.length)return;
+    const target=groups.children[to];
+    if(to<from)target.before(section);
+    else target.after(section);
+    data.splice(from,1);
+    data.splice(to,0,group);
+    save();
+  }
+  grip.onkeydown=event=>{
+    if(!['ArrowUp','ArrowDown'].includes(event.key))return;
+    event.preventDefault();
+    move(data.indexOf(group)+(event.key==='ArrowUp'?-1:1));
+    grip.focus();
+  };
+  grip.onpointerdown=event=>{
+    if(event.button!==0 || !event.isPrimary)return;
+    const id=event.pointerId;
+    const cards=Array.from(groups.children);
+    const origin=cards.indexOf(section);
+    const startY=event.clientY;
+    const startScroll=window.scrollY;
+    const boxes=cards.map(card=>card.getBoundingClientRect());
+    const gap=cards.length>1?boxes[1].top-boxes[0].bottom:0;
+    const stride=boxes[origin].height+gap;
+    let y=startY, target=origin, frame, active=false;
+    function paint(){
+      const delta=y-startY+window.scrollY-startScroll;
+      const offset=Math.max(boxes[0].top-boxes[origin].top,
+        Math.min(boxes.at(-1).bottom-boxes[origin].bottom,delta));
+      target=origin;
+      boxes.forEach((box,i)=>{
+        const middle=box.top+box.height/2;
+        if(i<origin && boxes[origin].top+offset<middle)target=Math.min(target,i);
+        if(i>origin && boxes[origin].bottom+offset>middle)target=i;
+      });
+      cards.forEach((card,i)=>{
+        let shift=0;
+        if(i===origin)shift=offset;
+        else if(i>origin && i<=target)shift=-stride;
+        else if(i<origin && i>=target)shift=stride;
+        card.style.transform='translateY('+shift+'px)';
+      });
+    }
+    function track(){
+      const edge=52;
+      if(y<edge)window.scrollBy(0,-Math.min(9,(edge-y)/5));
+      else if(y>innerHeight-edge)window.scrollBy(0,Math.min(9,(y-innerHeight+edge)/5));
+      paint();
+      frame=requestAnimationFrame(track);
+    }
+    function finish(e){
+      if(e.pointerId!==id)return;
+      cancelAnimationFrame(frame);
+      if(active && e.type==='pointerup'){y=e.clientY;paint()}
+      const top=section.getBoundingClientRect().top;
+      grip.onpointermove=grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=null;
+      groups.classList.remove('sorting');
+      section.classList.remove('moving');
+      cards.forEach(card=>card.style.removeProperty('transform'));
+      if(active && e.type==='pointerup')move(target);
+      const rest=top-section.getBoundingClientRect().top;
+      if(active && rest && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        section.animate([{transform:'translateY('+rest+'px)'},{transform:'none'}],{duration:160,easing:'ease-out'});
+    }
+    grip.setPointerCapture(id);
+    grip.onpointermove=e=>{
+      if(e.pointerId!==id)return;
+      y=e.clientY;
+      if(!active && Math.abs(y-startY)>=4){
+        active=true;
+        groups.classList.add('sorting');
+        section.classList.add('moving');
+        track();
+      }
+    };
+    grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=finish;
+  };
+  group.items.filter(item=>item.date===dayKey(selected)).forEach(item=>appendTask(list,group,item));
+  section.querySelector('form').onsubmit=event=>{
+    event.preventDefault();
+    const text=field.value.trim();
+    if(!text)return;
+    const item={text,done:false,date:dayKey(selected)};
+    group.items.push(item);
+    appendTask(list,group,item);
+    field.value='';
+    setOpen(false);
+    save();
+  };
+  groups.append(section);
+  return toggle;
+}
+const create=document.querySelector('#create');
+const newIcon=picker('📌',()=>{});
+create.querySelector('form').prepend(newIcon);
+const manage=document.querySelector('#manage');
+const names=manage.querySelector('ul');
+document.querySelectorAll('.cancel').forEach(button=>{
+  button.onclick=()=>button.closest('dialog').close();
+});
+document.querySelector('#add').onclick=()=>{
+  create.querySelector('form').reset();
+  newIcon.value=newIcon.textContent='📌';
+  newIcon.setAttribute('aria-label','카테고리 아이콘 선택, 현재 📌');
+  create.showModal();
+};
+create.querySelector('form').onsubmit=event=>{
+  event.preventDefault();
+  const input=create.querySelector('input');
+  const name=input.value.trim();
+  if(!name){input.focus();return}
+  const group={name,emoji:newIcon.value,items:[],userCreated:true};
+  data.push(group);
+  create.close();
+  appendGroup(group).focus();
+  save();
+};
+let draft=[];
+function renderSettings(){
+  names.replaceChildren();
+  draft.forEach((entry,index)=>{
+    const row=document.createElement('li');
+    const input=document.createElement('input');
+    input.type='text';
+    input.value=entry.name;
+    input.setAttribute('aria-label','카테고리 이름 '+(index+1));
+    input.oninput=()=>{entry.name=input.value};
+    row.append(input,picker(entry.emoji,value=>{entry.emoji=value}));
+    function action(label,disabled,run){
+      const button=document.createElement('button');
+      button.textContent=label;
+      button.disabled=disabled;
+      button.onclick=run;
+      row.append(button);
+    }
+    action('삭제',false,()=>{
+      if(entry.items.length && !confirm('저장하면 이 카테고리의 할 일 '+entry.items.length+'개도 삭제돼요. 삭제할까요?'))return;
+      draft.splice(index,1);
+      renderSettings();
+    });
+    names.append(row);
+  });
+}
+document.querySelector('#settings').onclick=()=>{
+  draft=data.map(group=>({...group}));
+  renderSettings();
+  manage.showModal();
+};
+document.querySelector('#commit').onclick=()=>{
+  const empty=draft.findIndex(entry=>!entry.name.trim());
+  if(empty>=0){
+    const field=names.children[empty].querySelector('input');
+    field.focus();
+    field.setCustomValidity('카테고리 이름을 입력해 주세요.');
+    field.reportValidity();
+    field.setCustomValidity('');
+    return;
+  }
+  data=draft.map(entry=>({...entry,name:entry.name.trim()}));
+  save();
+  groups.replaceChildren();
+  data.forEach(appendGroup);
+  manage.close();
+};
+chooseDate(selected);
+save();
+</script>
+</html>
