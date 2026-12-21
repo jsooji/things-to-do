@@ -110,9 +110,9 @@ main>header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:ce
 <header><h2 id="profile-heading">내 프로필</h2></header>
 <form id="nickname-form"><label><select id="avatar" aria-label="프로필 이모지"><option>🐶</option><option>🐱</option><option>🐰</option><option>🐻</option><option>🐼</option><option>🦊</option><option>🐯</option><option>🐨</option><option>🐹</option><option>🐧</option><option>🐸</option><option>🦁</option></select></label>
 <label><input aria-label="닉네임 (선택)" id="nickname" type="text" maxlength="24" placeholder="닉네임을 적어주세요!"></label></form>
-<h3>내 투두 연결</h3><p>기기 연결 미리보기예요. 현재 투두와 프로필은 이 브라우저에 저장돼요.</p>
-<details id="make-code"><summary>이 기기에서 코드 만들기</summary><p>개인 코드는 내 투두를 여는 열쇠예요. 본인만 보관해 주세요.</p><button id="issue-code" type="button">예시 코드 발급</button><output id="sample-code"></output></details>
-<details id="enter-code"><summary>기존 코드 입력하기</summary><form id="code-form"><label>개인 코드<input type="text" required autocomplete="off" spellcheck="false" placeholder="개인 코드 입력"></label><button>연결 미리보기</button></form></details>
+<h3>내 투두 연결</h3><p id="sync-description" role="status">개인 코드로 폰과 맥의 할 일 및 카테고리를 연결하세요. 프로필은 기기별로 저장돼요.</p>
+<details id="make-code"><summary>이 기기에서 코드 만들기</summary><p>개인 코드는 내 투두를 여는 열쇠예요. 본인만 보관해 주세요.</p><button id="issue-code" type="button">개인 코드 보기 · 발급</button><output id="sample-code"></output></details>
+<details id="enter-code"><summary>기존 코드 입력하기</summary><form id="code-form"><label>개인 코드<input type="text" required autocomplete="off" spellcheck="false" placeholder="개인 코드 입력"></label><button>이 기기 연결하기</button></form></details>
 <p id="profile-status" role="status"></p><footer><button type="button" id="profile-close">닫기</button><button type="submit" form="nickname-form" class="profile-confirm">확인</button></footer></dialog>
 <dialog id="create" aria-labelledby="createTitle"><h2 id="createTitle">카테고리 추가</h2><form><input type="text" aria-label="새 카테고리 이름" placeholder="카테고리 이름" required><button>추가</button><button type="button" class="cancel">취소</button></form></dialog>
 <dialog id="manage" aria-labelledby="manageTitle"><h2 id="manageTitle">카테고리 설정</h2><ul></ul><footer><button class="cancel">취소</button><button id="commit">저장</button></footer></dialog>
@@ -285,7 +285,9 @@ function moveMonth(delta){
 document.querySelector('#prev').onclick=()=>moveMonth(-1);
 document.querySelector('#next').onclick=()=>moveMonth(1);
 function save(){
+  ensureIds();
   renderCalendar(selected);
+  setTimeout(sync,0);
   try{localStorage.setItem(key,JSON.stringify(data));notice.textContent=''}
   catch{notice.textContent='이 브라우저에서는 변경 사항을 저장할 수 없어요.'}
 }
@@ -537,15 +539,120 @@ document.querySelector('#nickname-form').onsubmit=event=>{
     profile.close();
   }catch{profileStatus.textContent='이 브라우저에서 저장할 수 없어요.'}
 };
-document.querySelector('#issue-code').onclick=()=>{
-  const bytes=crypto.getRandomValues(new Uint8Array(8));
-  const digits=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
-  document.querySelector('#sample-code').textContent='예시 · '+digits.match(/.{4}/g).join('-');
+const syncKey='personal-todo-sync-v1';
+let link=JSON.parse(localStorage.getItem(syncKey)||'null');
+let busy=false;
+const statusText=document.querySelector('#sync-description');
+function labelSync(message){
+  statusText.textContent=message;
+}
+function ensureIds(){
+  for(const group of data){
+    group.id??=crypto.randomUUID();
+    for(const item of group.items)item.id??=crypto.randomUUID();
+  }
+}
+async function listRequest(code,method='GET',body){
+  const result=await fetch('/api/list',{method,headers:{Authorization:'Bearer '+code,'Content-Type':'application/json'},
+    cache:'no-store',body:body?JSON.stringify(body):undefined});
+  if(!result.ok)throw Object.assign(new Error(),{status:result.status});
+  return result.json();
+}
+// Replay only local changes since the last acknowledged snapshot over the latest server copy.
+function mergeRows(base,local,remote){
+  const byId=rows=>new Map(rows.map(row=>[row.id,row]));
+  const before=byId(base),here=byId(local),there=byId(remote);
+  const reordered=local.filter(row=>before.has(row.id)).map(row=>row.id).join()!==
+    base.filter(row=>here.has(row.id)).map(row=>row.id).join();
+  const ids=new Set((reordered?[...local,...remote]:[...remote,...local]).map(row=>row.id));
+  const merged=[];
+  for(const id of ids){
+    const b=before.get(id),l=here.get(id),r=there.get(id);
+    if(b && (!l || !r))continue;
+    if(!l || !r){merged.push(l || r);continue}
+    const row={...r};
+    for(const field of Object.keys(l)){
+      if(field==='items')row.items=mergeRows(b?.items||[],l.items,r.items);
+      else if(!b || l[field]!==b[field])row[field]=l[field];
+    }
+    merged.push(row);
+  }
+  return merged;
+}
+function acceptSnapshot(code,server,base){
+  const merged=mergeRows(base,data,server.categories);
+  const changed=JSON.stringify(merged)!==JSON.stringify(data);
+  localStorage.setItem(key,JSON.stringify(merged));
+  const next={code,revision:server.revision,base:server.categories};
+  localStorage.setItem(syncKey,JSON.stringify(next));
+  link=next;
+  if(changed){data=merged;chooseDate(selected)}
+}
+function editing(){
+  return document.querySelector('#manage').open || groups.querySelector('.moving,form:not([hidden])');
+}
+async function sync(){
+  if(!link || busy || document.hidden || editing())return;
+  busy=true;
+  try{
+    const current=await listRequest(link.code);
+    if(editing())return;
+    const merged=mergeRows(link.base,data,current.categories);
+    if(JSON.stringify(merged)===JSON.stringify(current.categories)){
+      acceptSnapshot(link.code,current,link.base);
+    }else{
+      const sent=structuredClone(data);
+      const saved=await listRequest(link.code,'PUT',{revision:current.revision,categories:merged});
+      acceptSnapshot(link.code,saved,sent);
+    }
+    labelSync('이 기기가 연결됐어요. 할 일과 카테고리를 동기화해요.');
+  }catch(error){
+    labelSync(error.status===409?'다른 기기의 변경을 확인하고 다시 동기화할게요.':'동기화 대기 중이에요. 이 기기의 기록은 유지돼요.');
+  }finally{busy=false}
+}
+const issue=document.querySelector('#issue-code');
+const sample=document.querySelector('#sample-code');
+issue.onclick=async()=>{
+  if(busy)return;
+  busy=true;
+  try{
+    if(!link){
+      ensureIds();
+      const sent=structuredClone(data);
+      const code=Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+      const server=await listRequest(code,'POST',{categories:sent});
+      acceptSnapshot(code,server,sent);
+    }
+    sample.textContent=link.code.match(/.{4}/g).join('-');
+    labelSync('이 코드를 다른 기기에 입력하세요. 코드를 가진 사람은 목록을 수정할 수 있어요.');
+  }catch{labelSync('코드를 발급하지 못했어요. 기존 할 일은 이 기기에 남아 있어요.')}
+  finally{busy=false}
 };
-document.querySelector('#code-form').onsubmit=event=>{
+document.querySelector('#code-form').onsubmit=async event=>{
   event.preventDefault();
-  profileStatus.textContent='서버 연결 후 이 단계에서 다른 기기의 목록을 불러올 수 있어요.';
+  if(busy)return;
+  const input=event.target.querySelector('input');
+  const code=input.value.toUpperCase().replace(/[\s-]/g,'');
+  if(!/^[A-F0-9]{48}$/.test(code)){labelSync('48자리 개인 코드를 확인해 주세요.');return}
+  if(link){labelSync(link.code===code?'이미 이 목록에 연결돼 있어요.':'이미 다른 목록에 연결된 기기예요.');return}
+  busy=true;
+  try{
+    const remote=await listRequest(code);
+    if(data.length && !confirm('이 기기의 기존 카테고리와 할 일을 연결할 목록에 함께 보관할까요?'))return;
+    ensureIds();
+    const sent=structuredClone(data);
+    const merged=mergeRows([],sent,remote.categories);
+    const server=sent.length?await listRequest(code,'PUT',{revision:remote.revision,categories:merged}):remote;
+    acceptSnapshot(code,server,sent);
+    input.value='';
+    labelSync('연결됐어요. 두 기기에서 같은 목록을 사용할 수 있어요.');
+  }catch(error){labelSync(error.status===404?'일치하는 코드가 없어요.':'연결하지 못했어요. 기존 목록은 유지돼요. 다시 시도해 주세요.')}
+  finally{busy=false}
 };
+setInterval(sync,15000);
+window.addEventListener('focus',sync);
+window.addEventListener('online',sync);
+if(link)labelSync('이 기기는 개인 코드로 연결돼 있어요.');
 chooseDate(selected);
 save();
 </script>

@@ -2,3 +2,5 @@ todo.html
 todo-sketch.html
 .env*
 .git
+.vercel/db-tools
+supabase
