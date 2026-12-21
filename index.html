@@ -103,6 +103,8 @@ main>header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:ce
 #profile-open{background:#f5f3ee;border-color:#dedbd4;color:#595853}
 #profile-open .ui-icon{color:#706e68}
 .profile-name{max-width:clamp(52px,16vw,130px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#groups .task-editor{width:100%;margin:0;gap:6px}#groups .task-editor [type=button]{background:#f5f3ee;color:#595853}
+#groups li>button.task-text{display:block;flex:1;min-width:0;width:auto;height:auto;min-height:36px;text-align:left;overflow-wrap:anywhere;color:var(--ink);font:inherit}#groups input:checked+.task-text{text-decoration:line-through;color:#74766f}
 </style>
 <main><header><h1 aria-label="Things To Do"><svg class="wordmark" viewBox="0 0 297 55" aria-hidden="true"><path fill="#ee746c" transform="translate(2 2)" fill-rule="evenodd" d="M0 3L27 2 26 7 17 8 16 40 9 41 10 8 0 9Z"/><path fill="#ee746c" transform="translate(32 2)" fill-rule="evenodd" d="M2 1L8 0 8 18Q23 7 24 23L23 40 17 41 18 24Q18 16 8 23L7 41 1 41Z"/><path fill="#ee746c" transform="translate(59 2)" fill-rule="evenodd" d="M3 14L9 13 8 40 2 41Z M3 3Q12 -1 10 8L3 9Z"/><path fill="#ee746c" transform="translate(72 2)" fill-rule="evenodd" d="M2 15L8 14 8 19Q22 7 24 23L23 40 17 41 18 24Q18 16 8 24L7 41 1 41Z"/><path fill="#ee746c" transform="translate(99 2)" fill-rule="evenodd" d="M18 14L24 13 23 38Q23 55 5 50L5 46Q18 49 17 37C-4 45 -4 12 12 14Q15 14 18 16Z M12 19C5 19 5 34 12 34Q18 34 18 23 17 19 12 19Z"/><path fill="#ee746c" transform="translate(126 2)" fill-rule="evenodd" d="M19 15L18 20Q7 16 8 23Q9 25 14 27C27 34 16 46 2 40L3 35Q17 40 15 33Q14 31 8 29C-4 24 3 10 19 15Z"/><path fill="#28aaa6" transform="translate(161 2)" fill-rule="evenodd" d="M0 3L27 2 26 7 17 8 16 40 9 41 10 8 0 9Z"/><path fill="#28aaa6" transform="translate(191 2)" fill-rule="evenodd" d="M13 13C30 11 28 41 12 41 -3 42 -4 15 13 13Z M12 18C6 19 7 37 13 36 20 35 19 17 12 18Z"/><path fill="#a078d5" transform="translate(230 2)" fill-rule="evenodd" d="M2 2C36 -2 38 42 1 41Z M10 8L9 35C26 34 27 10 10 8Z"/><path fill="#a078d5" transform="translate(263 2)" fill-rule="evenodd" d="M13 13C30 11 28 41 12 41 -3 42 -4 15 13 13Z M12 18C6 19 7 37 13 36 20 35 19 17 12 18Z"/></svg><svg class="smile" aria-hidden="true" viewBox="0 0 60 56" fill="none"><path d="M51 28c0 14-10 22-24 21C13 48 5 39 6 26 7 13 17 6 30 7c14 1 23 10 21 21Z" fill="#ffdf62"/><g stroke="#705331" stroke-linecap="round" stroke-width="3"><path d="m20 21 .3 2m15-3 .2 2M16 30q12 17 25-2"/></g></svg></h1><button id="profile-open" aria-haspopup="dialog"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c0-7.5 15-7.5 15 0"/></svg>프로필</button><div class="calendar-toolbar"><div class="month-controls"><button id="prev" aria-label="이전 달"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><strong id="month"></strong><button id="next" aria-label="다음 달"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div><nav><button id="add"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>카테고리</button><button id="settings"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6m5 0h7M3 17h10m5 0h3"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>카테고리 설정</button></nav></div></header><section id="calendar" aria-label="월간 캘린더"><div id="days"></div></section><div id="groups"></div><p id="notice" role="status"></p></main>
 <template id="edit-pencil"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20Z"/></svg></template>
@@ -117,7 +119,8 @@ main>header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:ce
 <dialog id="create" aria-labelledby="createTitle"><h2 id="createTitle">카테고리 추가</h2><form><input type="text" aria-label="새 카테고리 이름" placeholder="카테고리 이름" required><button>추가</button><button type="button" class="cancel">취소</button></form></dialog>
 <dialog id="manage" aria-labelledby="manageTitle"><h2 id="manageTitle">카테고리 설정</h2><ul></ul><footer><button class="cancel">취소</button><button id="commit">저장</button></footer></dialog>
 <template id="category"><section><div><h2></h2><span class="arrows"><button class="open-task" aria-expanded="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="grip" title="끌어서 이동 · 키보드 ↑ ↓"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="1.75" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.75" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.75" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.75" fill="currentColor" stroke="none"/></svg></button></span></div><ul></ul><form hidden><input type="text" placeholder="할 일 적기" required><button>추가</button></form></section></template>
-<template id="task"><li><label><input type="checkbox"><span></span></label><button aria-label="할 일 삭제" title="삭제"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15M9 6.5v-2h6v2m-9 0 .9 13h10.2l.9-13M10 10v6m4-6v6"/></svg></button></li></template>
+<template id="task-editor"><form class="task-editor"><input type="text" aria-label="할 일 내용 수정" required><button type="submit">저장</button><button type="button">취소</button></form></template>
+<template id="task"><li><input type="checkbox"><button type="button" class="task-text"></button><button aria-label="할 일 삭제" title="삭제"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15M9 6.5v-2h6v2m-9 0 .9 13h10.2l.9-13M10 10v6m4-6v6"/></svg></button></li></template>
 <script>
 const key='personal-todo-v1';
 const groups=document.querySelector('#groups');
@@ -295,12 +298,42 @@ function appendTask(list,group,item){
   const row=document.querySelector('#task').content.firstElementChild.cloneNode(true);
   const check=row.querySelector('input');
   check.checked=item.done;
-  row.querySelector('span').textContent=item.text;
+  const edit=row.querySelector('.task-text');
+  edit.textContent=item.text;
+  check.setAttribute('aria-label',item.text+' 완료');
   check.onchange=()=>{item.done=check.checked;save()};
-  row.querySelector('button').onclick=()=>{
+  row.querySelector('[aria-label="할 일 삭제"]').onclick=()=>{
     group.items.splice(group.items.indexOf(item),1);
     row.remove();
     save();
+  };
+  edit.onclick=()=>{
+    const editor=document.querySelector('#task-editor').content.firstElementChild.cloneNode(true);
+    const input=editor.querySelector('input');
+    input.value=item.text;
+    for(const child of row.children)child.hidden=true;
+    row.append(editor);
+    function close(){
+      editor.remove();
+      for(const child of row.children)child.hidden=false;
+      edit.focus();
+    }
+    editor.querySelector('[type=button]').onclick=close;
+    input.onkeydown=event=>{
+      if(event.key==='Escape' && !event.isComposing)close();
+    };
+    editor.onsubmit=event=>{
+      event.preventDefault();
+      const text=input.value.trim();
+      if(!text){input.focus();return}
+      item.text=text;
+      edit.textContent=text;
+      check.setAttribute('aria-label',text+' 완료');
+      close();
+      save();
+    };
+    input.focus();
+    input.select();
   };
   list.append(row);
 }
