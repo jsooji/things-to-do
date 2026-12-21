@@ -74,12 +74,46 @@ dialog .icon-trigger{display:inline-flex;align-items:center;gap:10px;background:
 .icon-grid button:hover{background:#f0eee4}.icon-grid button[aria-pressed=true]{background:#c9f4e9;border-color:#42665c}
 #add{background:#ffe2db;border-color:#ffbfb4;color:#773f3a}
 #settings{background:#efe5ff;border-color:#d7c4f1;color:#614779}
-#groups form button,#create form button:not([type]),#commit{background:#b8efe2;color:#24574e}
+#groups form button,#create form button:not([type]),#commit,.profile-confirm{background:#b8efe2;color:#24574e}
 #groups h2,#groups li label span{min-width:0;overflow-wrap:anywhere}
 input[type=text]:focus{outline:3px solid #c8f478;outline-offset:1px;border-color:#80ad28;caret-color:#4b691c}
 #days .saturday{color:#426ab0}#days .sunday,#days .holiday{color:#b74456}
+main>header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.calendar-toolbar{grid-column:1/-1}#profile-open{display:flex;align-items:center;gap:5px;background:#efe5ff;color:#614779;border-radius:16px;font-size:13px}
+#profile{padding:clamp(16px,4vw,24px);border:1px solid #eddcc7;border-radius:20px;background:var(--paper);max-height:88dvh;overflow:auto}
+#profile header{margin-bottom:16px}#profile h2{color:#614779}
+#profile form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+#nickname-form{background:#fffefa;border:1px solid #eddcc7;border-radius:16px;padding:14px}
+#profile label{display:grid;min-width:0;gap:5px;font-size:13px}
+#nickname-form label:first-child{flex:0 0 auto}
+#nickname-form label:nth-child(2){flex:1 1 120px}
+#profile label input,#profile select{width:100%;height:40px;border:1px solid #d8cbb5;border-radius:9px;background:white;color:var(--ink)}
+#profile :is(input,select):focus{border-color:#80ad28;outline:3px solid #c8f478;outline-offset:1px}
+#profile form button,#issue-code{background:#b8efe2;color:#24574e;border-radius:10px;min-height:40px}
+#profile h3{margin:22px 0 4px}#profile p{font-size:14px}
+#profile details{border:1px solid #ffbfb4;border-radius:14px;background:#fffefa;overflow:hidden;margin-top:8px}
+#profile details>summary{padding:12px 14px;background:#ffe2db;color:#773f3a;cursor:pointer;font-weight:600}
+#profile #enter-code{border-color:#d7c4f1}#profile #enter-code>summary{background:#efe5ff;color:#614779}
+#profile details>p,#profile details>form{margin:12px 14px}
+#issue-code{margin:0 14px 12px}#sample-code:not(:empty){display:block;margin:0 14px 14px;font-family:monospace;overflow-wrap:anywhere}
+#profile-status{color:#24574e}#profile-status:empty{display:none}
+#add,#settings,#profile-open{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:36px;padding:0 10px;border:0;border-radius:16px;background:#efe5ff;color:#614779;font-size:13px;font-weight:550;line-height:1.2}
+:is(#add,#settings,#profile-open) .ui-icon{width:16px;height:16px}
+@media(max-width:440px){#add,#settings,#profile-open{padding-inline:6px;font-size:12px}}
+#profile-open{background:#f5f3ee;border-color:#dedbd4;color:#595853}
+#profile-open .ui-icon{color:#706e68}
+.profile-name{max-width:clamp(52px,16vw,130px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
-<main><header><h1 aria-label="Things To Do"><svg class="wordmark" viewBox="0 0 297 55" aria-hidden="true"><path fill="#ee746c" transform="translate(2 2)" fill-rule="evenodd" d="M0 3L27 2 26 7 17 8 16 40 9 41 10 8 0 9Z"/><path fill="#ee746c" transform="translate(32 2)" fill-rule="evenodd" d="M2 1L8 0 8 18Q23 7 24 23L23 40 17 41 18 24Q18 16 8 23L7 41 1 41Z"/><path fill="#ee746c" transform="translate(59 2)" fill-rule="evenodd" d="M3 14L9 13 8 40 2 41Z M3 3Q12 -1 10 8L3 9Z"/><path fill="#ee746c" transform="translate(72 2)" fill-rule="evenodd" d="M2 15L8 14 8 19Q22 7 24 23L23 40 17 41 18 24Q18 16 8 24L7 41 1 41Z"/><path fill="#ee746c" transform="translate(99 2)" fill-rule="evenodd" d="M18 14L24 13 23 38Q23 55 5 50L5 46Q18 49 17 37C-4 45 -4 12 12 14Q15 14 18 16Z M12 19C5 19 5 34 12 34Q18 34 18 23 17 19 12 19Z"/><path fill="#ee746c" transform="translate(126 2)" fill-rule="evenodd" d="M19 15L18 20Q7 16 8 23Q9 25 14 27C27 34 16 46 2 40L3 35Q17 40 15 33Q14 31 8 29C-4 24 3 10 19 15Z"/><path fill="#28aaa6" transform="translate(161 2)" fill-rule="evenodd" d="M0 3L27 2 26 7 17 8 16 40 9 41 10 8 0 9Z"/><path fill="#28aaa6" transform="translate(191 2)" fill-rule="evenodd" d="M13 13C30 11 28 41 12 41 -3 42 -4 15 13 13Z M12 18C6 19 7 37 13 36 20 35 19 17 12 18Z"/><path fill="#a078d5" transform="translate(230 2)" fill-rule="evenodd" d="M2 2C36 -2 38 42 1 41Z M10 8L9 35C26 34 27 10 10 8Z"/><path fill="#a078d5" transform="translate(263 2)" fill-rule="evenodd" d="M13 13C30 11 28 41 12 41 -3 42 -4 15 13 13Z M12 18C6 19 7 37 13 36 20 35 19 17 12 18Z"/></svg><svg class="smile" aria-hidden="true" viewBox="0 0 60 56" fill="none"><path d="M51 28c0 14-10 22-24 21C13 48 5 39 6 26 7 13 17 6 30 7c14 1 23 10 21 21Z" fill="#ffdf62"/><g stroke="#705331" stroke-linecap="round" stroke-width="3"><path d="m20 21 .3 2m15-3 .2 2M16 30q12 17 25-2"/></g></svg></h1><div class="calendar-toolbar"><div class="month-controls"><button id="prev" aria-label="이전 달"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><strong id="month"></strong><button id="next" aria-label="다음 달"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div><nav><button id="add"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>카테고리</button><button id="settings"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6m5 0h7M3 17h10m5 0h3"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>카테고리 설정</button></nav></div></header><section id="calendar" aria-label="월간 캘린더"><div id="days"></div></section><div id="groups"></div><p id="notice" role="status"></p></main>
+<main><header><h1 aria-label="Things To Do"><svg class="wordmark" viewBox="0 0 297 55" aria-hidden="true"><path fill="#ee746c" transform="translate(2 2)" fill-rule="evenodd" d="M0 3L27 2 26 7 17 8 16 40 9 41 10 8 0 9Z"/><path fill="#ee746c" transform="translate(32 2)" fill-rule="evenodd" d="M2 1L8 0 8 18Q23 7 24 23L23 40 17 41 18 24Q18 16 8 23L7 41 1 41Z"/><path fill="#ee746c" transform="translate(59 2)" fill-rule="evenodd" d="M3 14L9 13 8 40 2 41Z M3 3Q12 -1 10 8L3 9Z"/><path fill="#ee746c" transform="translate(72 2)" fill-rule="evenodd" d="M2 15L8 14 8 19Q22 7 24 23L23 40 17 41 18 24Q18 16 8 24L7 41 1 41Z"/><path fill="#ee746c" transform="translate(99 2)" fill-rule="evenodd" d="M18 14L24 13 23 38Q23 55 5 50L5 46Q18 49 17 37C-4 45 -4 12 12 14Q15 14 18 16Z M12 19C5 19 5 34 12 34Q18 34 18 23 17 19 12 19Z"/><path fill="#ee746c" transform="translate(126 2)" fill-rule="evenodd" d="M19 15L18 20Q7 16 8 23Q9 25 14 27C27 34 16 46 2 40L3 35Q17 40 15 33Q14 31 8 29C-4 24 3 10 19 15Z"/><path fill="#28aaa6" transform="translate(161 2)" fill-rule="evenodd" d="M0 3L27 2 26 7 17 8 16 40 9 41 10 8 0 9Z"/><path fill="#28aaa6" transform="translate(191 2)" fill-rule="evenodd" d="M13 13C30 11 28 41 12 41 -3 42 -4 15 13 13Z M12 18C6 19 7 37 13 36 20 35 19 17 12 18Z"/><path fill="#a078d5" transform="translate(230 2)" fill-rule="evenodd" d="M2 2C36 -2 38 42 1 41Z M10 8L9 35C26 34 27 10 10 8Z"/><path fill="#a078d5" transform="translate(263 2)" fill-rule="evenodd" d="M13 13C30 11 28 41 12 41 -3 42 -4 15 13 13Z M12 18C6 19 7 37 13 36 20 35 19 17 12 18Z"/></svg><svg class="smile" aria-hidden="true" viewBox="0 0 60 56" fill="none"><path d="M51 28c0 14-10 22-24 21C13 48 5 39 6 26 7 13 17 6 30 7c14 1 23 10 21 21Z" fill="#ffdf62"/><g stroke="#705331" stroke-linecap="round" stroke-width="3"><path d="m20 21 .3 2m15-3 .2 2M16 30q12 17 25-2"/></g></svg></h1><button id="profile-open" aria-haspopup="dialog"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c0-7.5 15-7.5 15 0"/></svg>프로필</button><div class="calendar-toolbar"><div class="month-controls"><button id="prev" aria-label="이전 달"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><strong id="month"></strong><button id="next" aria-label="다음 달"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div><nav><button id="add"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>카테고리</button><button id="settings"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6m5 0h7M3 17h10m5 0h3"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>카테고리 설정</button></nav></div></header><section id="calendar" aria-label="월간 캘린더"><div id="days"></div></section><div id="groups"></div><p id="notice" role="status"></p></main>
+<template id="edit-pencil"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20Z"/></svg></template>
+<dialog id="profile" aria-labelledby="profile-heading">
+<header><h2 id="profile-heading">내 프로필</h2></header>
+<form id="nickname-form"><label><select id="avatar" aria-label="프로필 이모지"><option>🐶</option><option>🐱</option><option>🐰</option><option>🐻</option><option>🐼</option><option>🦊</option><option>🐯</option><option>🐨</option><option>🐹</option><option>🐧</option><option>🐸</option><option>🦁</option></select></label>
+<label><input aria-label="닉네임 (선택)" id="nickname" type="text" maxlength="24" placeholder="닉네임을 적어주세요!"></label></form>
+<h3>내 투두 연결</h3><p>기기 연결 미리보기예요. 현재 투두와 프로필은 이 브라우저에 저장돼요.</p>
+<details id="make-code"><summary>이 기기에서 코드 만들기</summary><p>개인 코드는 내 투두를 여는 열쇠예요. 본인만 보관해 주세요.</p><button id="issue-code" type="button">예시 코드 발급</button><output id="sample-code"></output></details>
+<details id="enter-code"><summary>기존 코드 입력하기</summary><form id="code-form"><label>개인 코드<input type="text" required autocomplete="off" spellcheck="false" placeholder="개인 코드 입력"></label><button>연결 미리보기</button></form></details>
+<p id="profile-status" role="status"></p><footer><button type="button" id="profile-close">닫기</button><button type="submit" form="nickname-form" class="profile-confirm">확인</button></footer></dialog>
 <dialog id="create" aria-labelledby="createTitle"><h2 id="createTitle">카테고리 추가</h2><form><input type="text" aria-label="새 카테고리 이름" placeholder="카테고리 이름" required><button>추가</button><button type="button" class="cancel">취소</button></form></dialog>
 <dialog id="manage" aria-labelledby="manageTitle"><h2 id="manageTitle">카테고리 설정</h2><ul></ul><footer><button class="cancel">취소</button><button id="commit">저장</button></footer></dialog>
 <template id="category"><section><div><h2></h2><span class="arrows"><button class="open-task" aria-expanded="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="grip" title="끌어서 이동 · 키보드 ↑ ↓"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="1.75" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.75" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.75" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.75" fill="currentColor" stroke="none"/></svg></button></span></div><ul></ul><form hidden><input type="text" placeholder="할 일 적기" required><button>추가</button></form></section></template>
@@ -197,7 +231,7 @@ function renderCalendar(date){
   const days=document.querySelector('#days');
   days.replaceChildren();
   document.querySelector('#month').textContent=date.toLocaleDateString('ko-KR',{year:'numeric',month:'long'});
-  for(const name of '월화수목금토일'){
+  for(const name of '일월화수목금토'){
     const label=document.createElement('span');
     if(name==='토')label.classList.add('saturday');
     if(name==='일')label.classList.add('sunday');
@@ -211,7 +245,7 @@ function renderCalendar(date){
     const button=document.createElement('button');
     if(day.getDay()===6)button.classList.add('saturday');
     if(day.getDay()===0)button.classList.add('sunday');
-    if(number===1)button.style.gridColumnStart=String((first.getDay()+6)%7+1);
+    if(number===1)button.style.gridColumnStart=String(first.getDay()+1);
     const numeral=document.createElement('span');
     numeral.className='numeral';
     numeral.textContent=number;
@@ -425,7 +459,9 @@ function renderSettings(){
     row.append(input,picker(entry.emoji,value=>{entry.emoji=value}));
     function action(label,disabled,run){
       const button=document.createElement('button');
-      button.textContent=label;
+      button.append(document.querySelector('#task').content.querySelector('button svg').cloneNode(true));
+      button.setAttribute('aria-label',entry.name+' '+label);
+      button.title=label;
       button.disabled=disabled;
       button.onclick=run;
       row.append(button);
@@ -458,6 +494,57 @@ document.querySelector('#commit').onclick=()=>{
   groups.replaceChildren();
   data.forEach(appendGroup);
   manage.close();
+};
+const profile=document.querySelector('#profile');
+const profileKey='personal-todo-profile-v1';
+const profileStatus=document.querySelector('#profile-status');
+const nickname=document.querySelector('#nickname');
+const avatar=document.querySelector('#avatar');
+let identity={name:'',avatar:'🐶'};
+const profileButton=document.querySelector('#profile-open');
+function showProfile(){
+  const name=document.createElement('span');
+  name.className='profile-name';
+  name.textContent=identity.name || '내 프로필';
+  profileButton.replaceChildren(document.createTextNode(avatarEmoji()),name,
+    document.querySelector('#edit-pencil').content.cloneNode(true));
+  profileButton.setAttribute('aria-label',name.textContent+' 프로필 수정하기');
+}
+function avatarEmoji(){
+  return Array.from(avatar.options).some(option=>option.value===identity.avatar)?identity.avatar:'🐶';
+}
+try{
+  const saved=JSON.parse(localStorage.getItem(profileKey));
+  if(saved){identity=saved;showProfile()}
+}catch{}
+document.querySelector('#profile-open').onclick=()=>{
+  nickname.value=identity.name;
+  avatar.value=identity.avatar;
+  if(avatar.selectedIndex<0)avatar.selectedIndex=0;
+  profileStatus.textContent='';
+  document.querySelector('#code-form').reset();
+  profile.querySelectorAll('details').forEach(panel=>panel.open=false);
+  profile.showModal();
+};
+document.querySelector('#profile-close').onclick=()=>profile.close();
+document.querySelector('#nickname-form').onsubmit=event=>{
+  event.preventDefault();
+  const next={name:nickname.value.trim(),avatar:avatar.value};
+  try{
+    localStorage.setItem(profileKey,JSON.stringify(next));
+    identity=next;
+    showProfile();
+    profile.close();
+  }catch{profileStatus.textContent='이 브라우저에서 저장할 수 없어요.'}
+};
+document.querySelector('#issue-code').onclick=()=>{
+  const bytes=crypto.getRandomValues(new Uint8Array(8));
+  const digits=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+  document.querySelector('#sample-code').textContent='예시 · '+digits.match(/.{4}/g).join('-');
+};
+document.querySelector('#code-form').onsubmit=event=>{
+  event.preventDefault();
+  profileStatus.textContent='서버 연결 후 이 단계에서 다른 기기의 목록을 불러올 수 있어요.';
 };
 chooseDate(selected);
 save();
