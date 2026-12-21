@@ -583,7 +583,7 @@ function acceptSnapshot(code,server,base){
   const merged=mergeRows(base,data,server.categories);
   const changed=JSON.stringify(merged)!==JSON.stringify(data);
   localStorage.setItem(key,JSON.stringify(merged));
-  const next={code,revision:server.revision,base:server.categories};
+  const next={code,revision:server.revision,base:structuredClone(server.categories)};
   localStorage.setItem(syncKey,JSON.stringify(next));
   link=next;
   if(changed){data=merged;chooseDate(selected)}
