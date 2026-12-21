@@ -2,3 +2,5 @@
 /todo-sketch.html
 /.vercel/
 .DS_Store
+.vercel
+.env*
