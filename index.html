@@ -6,7 +6,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#30372e;font:16px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}main{max-width:680px;margin:auto;padding:56px 16px}header,section>div,form,li{display:flex;align-items:center;gap:10px}header,section>div{justify-content:space-between}header{margin-bottom:26px}h1{font-size:30px;letter-spacing:-1.4px;margin:0}h2{font-size:18px;margin:0;overflow-wrap:anywhere}section{background:white;border:1px solid #dedfd7;border-radius:16px;padding:20px;margin:12px 0}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:8px 12px;background:#eef1ea;color:#40503b;flex:none}header button,form button{background:#455c40;color:white}form{margin-top:12px}input[type=text]{min-width:0;flex:1;padding:9px;border:1px solid #d5d8ce;border-radius:8px}ul{padding:0;list-style:none;margin:0}li{border-bottom:1px solid #eeeee8;padding:9px 0}label{display:flex;align-items:center;gap:9px;overflow-wrap:anywhere;min-width:0;flex:1}input[type=checkbox]{width:19px;height:19px;accent-color:#455c40;flex:none}input:checked+span{text-decoration:line-through;color:#74766f}li button{background:none;color:#73766f;font-size:13px}button:focus-visible,input:focus-visible{outline:3px solid #87a87c}#notice{color:#904121}
 header{flex-wrap:wrap}nav{display:flex;gap:6px}nav button{font-size:14px}nav button:last-child{background:#e7eae1;color:#394532}dialog{width:min(440px,calc(100% - 32px));border:1px solid #dedfd7;border-radius:16px;padding:20px;color:inherit}dialog::backdrop{background:#242a2455}dialog header{margin-bottom:12px}dialog li{flex-wrap:wrap}dialog li input{flex-basis:100%!important}button:disabled{opacity:.4}dialog footer{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
-#calendar{display:block}#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}#days button{padding:6px 0;white-space:pre-line}#days [aria-pressed=true]{background:#455c40;color:white}.arrows{display:flex;gap:4px}#create form{flex-wrap:wrap}select{font:inherit;padding:6px;border:1px solid #d5d8ce;background:white;border-radius:8px}
+#calendar{display:block}#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}#days button{padding:6px 0;white-space:pre-line}#days [aria-pressed=true]{background:#455c40;color:white}.arrows{display:flex;gap:4px}select{font:inherit;padding:6px;border:1px solid #d5d8ce;background:white;border-radius:8px}
 [hidden]{display:none!important}#days>span{text-align:center;font-size:13px;color:#73766f}#days button{min-height:36px}
 
 html{overflow-y:scroll}
@@ -28,7 +28,7 @@ nav button,nav button:last-child{border:1px solid #d8cbb5;background:transparent
 #groups li{border:0;min-height:44px;padding:4px 0}
 #groups input[type=checkbox]{appearance:none;background:var(--mint);border:1px solid #85bfb3;border-radius:48% 53% 46% 51%;display:grid;place-content:center;cursor:pointer}
 #groups input[type=checkbox]:checked:after{content:"";width:8px;height:4px;border-left:1.8px solid #31594f;border-bottom:1.8px solid #31594f;transform:translateY(-1px) rotate(-45deg)}
-#groups form button,#create form button:not([type]){background:#42665c}#groups input[type=text]{background:#fffdf6}dialog{background:var(--paper)}
+#groups input[type=text]{background:#fffdf6}dialog{background:var(--paper)}
 @media(max-width:720px){main{margin:0 auto;min-height:100vh;box-shadow:none}body{background:var(--paper)}}
 @media(max-width:420px){main{padding:24px 16px}#calendar{padding:12px}.arrows{gap:0}}
 .calendar-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%}
@@ -74,7 +74,7 @@ dialog .icon-trigger{display:inline-flex;align-items:center;gap:10px;background:
 .icon-grid button:hover{background:#f0eee4}.icon-grid button[aria-pressed=true]{background:#c9f4e9;border-color:#42665c}
 #add{background:#ffe2db;border-color:#ffbfb4;color:#773f3a}
 #settings{background:#efe5ff;border-color:#d7c4f1;color:#614779}
-#groups form button,#create form button:not([type]),#commit,.profile-confirm{background:#b8efe2;color:#24574e}
+#groups form button,.dialog-confirm{background:#b8efe2;color:#24574e}
 #groups h2,#groups li label span{min-width:0;overflow-wrap:anywhere}
 input[type=text]:focus{outline:3px solid #c8f478;outline-offset:1px;border-color:#80ad28;caret-color:#4b691c}
 #days .saturday{color:#426ab0}#days .sunday,#days .holiday{color:#b74456}
@@ -105,8 +105,67 @@ main>header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:ce
 .profile-name{max-width:clamp(52px,16vw,130px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #groups .task-editor{width:100%;margin:0;gap:6px}#groups .task-editor [type=button]{background:#f5f3ee;color:#595853}
 #groups li>button.task-text{display:block;flex:1;min-width:0;width:auto;height:auto;min-height:36px;text-align:left;overflow-wrap:anywhere;color:var(--ink);font:inherit}#groups input:checked+.task-text{text-decoration:line-through;color:#74766f}
+#calendar{touch-action:pan-y;overscroll-behavior-x:contain}
+#calendar.swiping{user-select:none}
+.calendar-toolbar{gap:6px}
+#days [aria-current=date][aria-pressed=false] .numeral{background:#e7e5e1;color:var(--ink);font-weight:750}
+#list-date{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 4px}
+#list-date h2{font-size:17px}
+#groups li{gap:4px}
+#groups li>input{margin:0 5px 0 0}
+#groups li>button.task-text{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:4px 6px;padding:5px 2px}
+#groups li>button.task-options,#groups li>button.task-grip{width:36px;height:44px;color:#81715d}
+.task-grip{touch-action:none;cursor:grab}
+.task-grip .ui-icon{width:16px;height:16px}
+.task-repeat{display:inline-flex;color:#614779}
+.task-repeat .ui-icon{width:15px;height:15px}
+#groups ul.sorting{user-select:none;overflow-anchor:none}
+#groups ul.sorting li{transition:transform 170ms ease-out}
+#groups ul.sorting .moving{position:relative;z-index:2;background:#fff9e2;border-radius:8px;box-shadow:0 5px 14px #795f381a;transition:none}
+.moving .task-grip{cursor:grabbing}
+#task-actions{padding:20px;border:1px solid #eddcc7;border-radius:20px;max-height:calc(100dvh - 32px);overscroll-behavior:contain;color:var(--ink)}
+#task-actions[open]{animation:task-pop 190ms ease-out}
+@keyframes task-pop{from{opacity:0;transform:translateY(8px)}}
+#task-actions header{flex-wrap:nowrap;align-items:flex-start;margin:0 0 14px}
+#task-actions header>div{min-width:0}
+#action-task-name{margin:2px 0 0;color:#685f55;font-size:14px;overflow-wrap:anywhere}
+.task-action-buttons{display:flex;flex:none;gap:4px}
+.task-action-buttons button{width:32px;height:32px;padding:0;background:#f5f3ee;color:#595853}
+.task-action-buttons .ui-icon{margin:auto;width:17px;height:17px}
+.task-action-buttons #remove-task{color:#9b403e}
+#move-tomorrow{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:8px 12px;text-align:left;background:#c9f4e9;color:#24574e;border:1px solid #85bfb3;border-radius:12px;font-size:14px;font-weight:700}
+#move-tomorrow>span:first-child{display:flex;align-items:center;gap:6px}
+#move-tomorrow .ui-icon{width:17px;height:17px}
+#tomorrow-date{font-size:12px;font-weight:550}
+#tomorrow-note{margin:6px 0 0;color:#685f55;font-size:13px}
+#routine-form{display:block;margin:16px 0 0;padding-top:14px;border-top:1px solid #eddcc7}
+#routine-form fieldset{border:0;margin:0;padding:0;min-width:0}
+#routine-form fieldset+fieldset{margin-top:10px}
+#routine-form legend{padding:0;margin:0 0 8px;font-size:15px;font-weight:700}
+#routine-form fieldset+fieldset legend{font-size:13px}
+.routine-options,.routine-days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.routine-days{grid-template-columns:repeat(7,minmax(0,1fr))}
+.routine-options label,.routine-days label{display:block;position:relative;margin:0;cursor:pointer}
+.routine-options input,.routine-days input{position:absolute;opacity:0;width:1px;height:1px}
+.routine-options span,.routine-days span{display:grid;place-items:center;min-height:40px;padding:2px;background:#fffefa;border:1px solid #eddcc7;border-radius:8px;font-size:13px;text-align:center}
+.routine-options :checked+span,.routine-days :checked+span{background:#efe5ff;color:#614779;border-color:#a078d5;font-weight:700;text-decoration:none}
+.routine-options :focus-visible+span,.routine-days :focus-visible+span{outline:2px solid #42665c;outline-offset:2px}
+#routine-note{margin:8px 0 0;font-size:13px;color:#685f55}
+#delete-routine-form{display:block;margin:0}
+#delete-routine-form fieldset{display:grid;gap:8px;border:0;margin:0;padding:0;min-width:0}
+#delete-routine-form legend{padding:0;margin:0 0 8px;font-size:15px;font-weight:700}
+.delete-scope-option{align-items:flex-start;padding:10px 12px;border:1px solid #eddcc7;border-radius:10px;background:#fffefa;cursor:pointer}
+.delete-scope-option:has(input:checked){border-color:#d7c4f1;background:#efe5ff}
+.delete-scope-option input{flex:none;margin:5px 0 0;accent-color:#614779}
+.delete-scope-option input:checked+span{color:inherit;text-decoration:none}
+.delete-scope-option strong,.delete-scope-option small{display:block}
+.delete-scope-option strong{font-size:14px}
+.delete-scope-option small{color:#685f55;font-size:13px}
+#confirm-routine-delete{background:#ffe2db;color:#773f3a}
+#notice:not(:empty){position:fixed;z-index:3;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);margin:0;padding:10px 14px;border:1px solid #85bfb3;border-radius:12px;background:#c9f4e9;color:#24574e;font-size:14px;box-shadow:0 3px 18px #795f3820;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#task-actions[open]{animation:none}#groups ul.sorting li{transition:none}}
 </style>
-<main><header><h1 aria-label="Things To Do"><svg class="wordmark" viewBox="0 0 297 55" aria-hidden="true"><path fill="#ee746c" transform="translate(2 2)" fill-rule="evenodd" d="M0 3L27 2 26 7 17 8 16 40 9 41 10 8 0 9Z"/><path fill="#ee746c" transform="translate(32 2)" fill-rule="evenodd" d="M2 1L8 0 8 18Q23 7 24 23L23 40 17 41 18 24Q18 16 8 23L7 41 1 41Z"/><path fill="#ee746c" transform="translate(59 2)" fill-rule="evenodd" d="M3 14L9 13 8 40 2 41Z M3 3Q12 -1 10 8L3 9Z"/><path fill="#ee746c" transform="translate(72 2)" fill-rule="evenodd" d="M2 15L8 14 8 19Q22 7 24 23L23 40 17 41 18 24Q18 16 8 24L7 41 1 41Z"/><path fill="#ee746c" transform="translate(99 2)" fill-rule="evenodd" d="M18 14L24 13 23 38Q23 55 5 50L5 46Q18 49 17 37C-4 45 -4 12 12 14Q15 14 18 16Z M12 19C5 19 5 34 12 34Q18 34 18 23 17 19 12 19Z"/><path fill="#ee746c" transform="translate(126 2)" fill-rule="evenodd" d="M19 15L18 20Q7 16 8 23Q9 25 14 27C27 34 16 46 2 40L3 35Q17 40 15 33Q14 31 8 29C-4 24 3 10 19 15Z"/><path fill="#28aaa6" transform="translate(161 2)" fill-rule="evenodd" d="M0 3L27 2 26 7 17 8 16 40 9 41 10 8 0 9Z"/><path fill="#28aaa6" transform="translate(191 2)" fill-rule="evenodd" d="M13 13C30 11 28 41 12 41 -3 42 -4 15 13 13Z M12 18C6 19 7 37 13 36 20 35 19 17 12 18Z"/><path fill="#a078d5" transform="translate(230 2)" fill-rule="evenodd" d="M2 2C36 -2 38 42 1 41Z M10 8L9 35C26 34 27 10 10 8Z"/><path fill="#a078d5" transform="translate(263 2)" fill-rule="evenodd" d="M13 13C30 11 28 41 12 41 -3 42 -4 15 13 13Z M12 18C6 19 7 37 13 36 20 35 19 17 12 18Z"/></svg><svg class="smile" aria-hidden="true" viewBox="0 0 60 56" fill="none"><path d="M51 28c0 14-10 22-24 21C13 48 5 39 6 26 7 13 17 6 30 7c14 1 23 10 21 21Z" fill="#ffdf62"/><g stroke="#705331" stroke-linecap="round" stroke-width="3"><path d="m20 21 .3 2m15-3 .2 2M16 30q12 17 25-2"/></g></svg></h1><button id="profile-open" aria-haspopup="dialog"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c0-7.5 15-7.5 15 0"/></svg>프로필</button><div class="calendar-toolbar"><div class="month-controls"><button id="prev" aria-label="이전 달"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><strong id="month"></strong><button id="next" aria-label="다음 달"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div><nav><button id="add"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>카테고리</button><button id="settings"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6m5 0h7M3 17h10m5 0h3"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>카테고리 설정</button></nav></div></header><section id="calendar" aria-label="월간 캘린더"><div id="days"></div></section><div id="groups"></div><p id="notice" role="status"></p></main>
+<main><header><h1 aria-label="Things To Do"><svg class="wordmark" viewBox="0 0 297 55" aria-hidden="true"><path fill="#ee746c" transform="translate(2 2)" fill-rule="evenodd" d="M0 3L27 2 26 7 17 8 16 40 9 41 10 8 0 9Z"/><path fill="#ee746c" transform="translate(32 2)" fill-rule="evenodd" d="M2 1L8 0 8 18Q23 7 24 23L23 40 17 41 18 24Q18 16 8 23L7 41 1 41Z"/><path fill="#ee746c" transform="translate(59 2)" fill-rule="evenodd" d="M3 14L9 13 8 40 2 41Z M3 3Q12 -1 10 8L3 9Z"/><path fill="#ee746c" transform="translate(72 2)" fill-rule="evenodd" d="M2 15L8 14 8 19Q22 7 24 23L23 40 17 41 18 24Q18 16 8 24L7 41 1 41Z"/><path fill="#ee746c" transform="translate(99 2)" fill-rule="evenodd" d="M18 14L24 13 23 38Q23 55 5 50L5 46Q18 49 17 37C-4 45 -4 12 12 14Q15 14 18 16Z M12 19C5 19 5 34 12 34Q18 34 18 23 17 19 12 19Z"/><path fill="#ee746c" transform="translate(126 2)" fill-rule="evenodd" d="M19 15L18 20Q7 16 8 23Q9 25 14 27C27 34 16 46 2 40L3 35Q17 40 15 33Q14 31 8 29C-4 24 3 10 19 15Z"/><path fill="#28aaa6" transform="translate(161 2)" fill-rule="evenodd" d="M0 3L27 2 26 7 17 8 16 40 9 41 10 8 0 9Z"/><path fill="#28aaa6" transform="translate(191 2)" fill-rule="evenodd" d="M13 13C30 11 28 41 12 41 -3 42 -4 15 13 13Z M12 18C6 19 7 37 13 36 20 35 19 17 12 18Z"/><path fill="#a078d5" transform="translate(230 2)" fill-rule="evenodd" d="M2 2C36 -2 38 42 1 41Z M10 8L9 35C26 34 27 10 10 8Z"/><path fill="#a078d5" transform="translate(263 2)" fill-rule="evenodd" d="M13 13C30 11 28 41 12 41 -3 42 -4 15 13 13Z M12 18C6 19 7 37 13 36 20 35 19 17 12 18Z"/></svg><svg class="smile" aria-hidden="true" viewBox="0 0 60 56" fill="none"><path d="M51 28c0 14-10 22-24 21C13 48 5 39 6 26 7 13 17 6 30 7c14 1 23 10 21 21Z" fill="#ffdf62"/><g stroke="#705331" stroke-linecap="round" stroke-width="3"><path d="m20 21 .3 2m15-3 .2 2M16 30q12 17 25-2"/></g></svg></h1><button id="profile-open" aria-haspopup="dialog"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c0-7.5 15-7.5 15 0"/></svg>프로필</button><div class="calendar-toolbar"><div class="month-controls"><button id="prev" aria-label="이전 달"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><strong id="month" aria-live="polite"></strong><button id="next" aria-label="다음 달"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div><nav><button id="add"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>카테고리</button><button id="settings"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6m5 0h7M3 17h10m5 0h3"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>카테고리 설정</button></nav></div></header><section id="calendar" aria-label="월간 캘린더"><div id="days"></div></section><div id="list-date"><h2 id="selected-date"></h2></div><div id="groups" aria-labelledby="selected-date"></div><p id="notice" role="status"></p></main>
 <template id="edit-pencil"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20Z"/></svg></template>
 <dialog id="profile" aria-labelledby="profile-heading">
 <header><h2 id="profile-heading">내 프로필</h2></header>
@@ -115,12 +174,82 @@ main>header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:ce
 <h3>내 투두 연결</h3><p id="sync-description" role="status">개인 코드로 폰과 맥의 할 일 및 카테고리를 연결하세요. 프로필은 기기별로 저장돼요.</p>
 <details id="make-code"><summary>이 기기에서 코드 만들기</summary><p>개인 코드는 내 투두를 여는 열쇠예요. 본인만 보관해 주세요.</p><button id="issue-code" type="button">개인 코드 보기 · 발급</button><output id="sample-code"></output></details>
 <details id="enter-code"><summary>기존 코드 입력하기</summary><form id="code-form"><label>개인 코드<input type="text" required autocomplete="off" spellcheck="false" placeholder="개인 코드 입력"></label><button>이 기기 연결하기</button></form></details>
-<p id="profile-status" role="status"></p><footer><button type="button" id="profile-close">닫기</button><button type="submit" form="nickname-form" class="profile-confirm">확인</button></footer></dialog>
-<dialog id="create" aria-labelledby="createTitle"><h2 id="createTitle">카테고리 추가</h2><form><input type="text" aria-label="새 카테고리 이름" placeholder="카테고리 이름" required><button>추가</button><button type="button" class="cancel">취소</button></form></dialog>
-<dialog id="manage" aria-labelledby="manageTitle"><h2 id="manageTitle">카테고리 설정</h2><ul></ul><footer><button class="cancel">취소</button><button id="commit">저장</button></footer></dialog>
+<p id="profile-status" role="status"></p><footer><button type="button" id="profile-close">닫기</button><button type="submit" form="nickname-form" class="dialog-confirm">확인</button></footer></dialog>
+<dialog id="create" aria-labelledby="createTitle">
+  <h2 id="createTitle">카테고리 추가</h2>
+  <form id="create-category-form">
+    <input type="text" aria-label="새 카테고리 이름" placeholder="카테고리 이름" required>
+  </form>
+  <footer>
+    <button type="button" class="cancel">취소</button>
+    <button type="submit" form="create-category-form" class="dialog-confirm">추가</button>
+  </footer>
+</dialog>
+<dialog id="manage" aria-labelledby="manageTitle"><h2 id="manageTitle">카테고리 설정</h2><ul></ul><footer><button class="cancel">취소</button><button id="commit" class="dialog-confirm">저장</button></footer></dialog>
+<dialog id="task-actions" aria-labelledby="task-actions-title" aria-describedby="action-task-name">
+  <header>
+    <div><h2 id="task-actions-title">할 일 설정</h2><p id="action-task-name"></p></div>
+    <div class="task-action-buttons">
+      <button id="remove-task" type="button" aria-label="할 일 삭제" title="할 일 삭제"></button>
+      <button id="action-close" type="button" aria-label="닫기" autofocus><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+  </header>
+  <div id="task-settings-panel">
+    <button id="move-tomorrow" type="button">
+      <span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-11 6h5m-2-2 2 2-2 2"/></svg>내일하기</span>
+      <span id="tomorrow-date"></span>
+    </button>
+    <p id="tomorrow-note" hidden></p>
+    <form id="routine-form">
+      <fieldset>
+        <legend>루틴 설정</legend>
+        <div class="routine-options">
+          <label><input type="radio" name="repeat" value="none"><span>반복 안 함</span></label>
+          <label><input type="radio" name="repeat" value="daily"><span>매일</span></label>
+          <label><input type="radio" name="repeat" value="weekly"><span>매주</span></label>
+          <label><input type="radio" name="repeat" value="monthly"><span>매월</span></label>
+        </div>
+      </fieldset>
+      <fieldset id="routine-weekdays" hidden>
+        <legend>반복할 요일</legend>
+        <div class="routine-days"></div>
+      </fieldset>
+      <p id="routine-note" aria-live="polite"></p>
+    </form>
+    <footer>
+      <button type="button" class="cancel">취소</button>
+      <button id="save-routine" type="submit" form="routine-form" class="dialog-confirm">저장하기</button>
+    </footer>
+  </div>
+  <div id="routine-delete-panel" hidden>
+    <form id="delete-routine-form">
+      <fieldset>
+        <legend id="delete-scope-title">삭제 범위</legend>
+        <label class="delete-scope-option">
+          <input type="radio" name="scope" value="occurrence" required>
+          <span><strong>이 날짜만 삭제</strong><small>선택한 날짜의 할 일 한 건을 삭제해요.</small></span>
+        </label>
+        <label class="delete-scope-option">
+          <input type="radio" name="scope" value="future">
+          <span><strong>이 날짜부터 루틴 삭제</strong><small>이후 반복까지 삭제하고 이전 기록은 남겨요.</small></span>
+        </label>
+      </fieldset>
+    </form>
+    <footer>
+      <button id="cancel-routine-delete" type="button">취소</button>
+      <button id="confirm-routine-delete" type="submit" form="delete-routine-form" disabled>삭제하기</button>
+    </footer>
+  </div>
+</dialog>
 <template id="category"><section><div><h2></h2><span class="arrows"><button class="open-task" aria-expanded="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="grip" title="끌어서 이동 · 키보드 ↑ ↓"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="1.75" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.75" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.75" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.75" fill="currentColor" stroke="none"/></svg></button></span></div><ul></ul><form hidden><input type="text" placeholder="할 일 적기" required><button>추가</button></form></section></template>
 <template id="task-editor"><form class="task-editor"><input type="text" aria-label="할 일 내용 수정" required><button type="submit">저장</button><button type="button">취소</button></form></template>
-<template id="task"><li><input type="checkbox"><button type="button" class="task-text"></button><button aria-label="할 일 삭제" title="삭제"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15M9 6.5v-2h6v2m-9 0 .9 13h10.2l.9-13M10 10v6m4-6v6"/></svg></button></li></template>
+<template id="task-tools">
+  <button type="button" class="task-options" aria-haspopup="dialog" title="할 일 설정"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button>
+  <button type="button" class="task-grip" title="끌어서 이동 · 키보드 ↑ ↓"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12M6 12h12M6 16h12"/></svg></button>
+</template>
+<template id="repeat-icon"><span class="task-repeat" title="루틴" role="img" aria-label="루틴"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a5 5 0 0 1 5-5h10m-3-3 3 3-3 3m4 4a5 5 0 0 1-5 5H5m3 3-3-3 3-3"/></svg></span></template>
+<template id="task"><li><input type="checkbox"><button type="button" class="task-text"></button></li></template>
+<template id="trash-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15M9 6.5v-2h6v2m-9 0 .9 13h10.2l.9-13M10 10v6m4-6v6"/></svg></template>
 <script>
 const key='personal-todo-v1';
 const groups=document.querySelector('#groups');
@@ -128,7 +257,10 @@ const notice=document.querySelector('#notice');
 let data=[];
 try{
   const saved=localStorage.getItem(key);
-  if(saved) data=JSON.parse(saved);
+  if(saved){
+    const list=JSON.parse(saved);
+    if(Array.isArray(list))data=list;
+  }
 }catch{notice.textContent='저장한 목록을 불러올 수 없어요.'}
 let selected=new Date();
 function dayKey(date){
@@ -136,6 +268,10 @@ function dayKey(date){
 }
 function shifted(date,delta){
   return new Date(date.getFullYear(),date.getMonth(),date.getDate()+delta,12);
+}
+
+function makeId(){
+  return crypto.randomUUID();
 }
 const iconGroups={
   '일상':'📌:핀 🏠:집 🛒:장보기 🧹:청소 🧺:빨래 🍽️:식사 ☕:커피 🐾:반려동물',
@@ -217,23 +353,72 @@ const yearlyHolidays={
     '09-14':'추석 연휴','09-15':'추석','09-16':'추석 연휴','10-04':'대체공휴일',
     '10-11':'대체공휴일','12-27':'대체공휴일'}
 };
+const calendar=document.querySelector('#calendar');
+const days=document.querySelector('#days');
+const dateTitle=document.querySelector('#selected-date');
+const dateFormat=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'short'});
+let visibleMonth=selected;
+
+function monthlyDate(date,delta=0){
+  return new Date(date.getFullYear(),date.getMonth()+delta,1,12);
+}
+function daysInMonth(date){
+  return new Date(date.getFullYear(),date.getMonth()+1,0,12).getDate();
+}
+function ruleFrequency(rule){
+  if(!rule)return 'none';
+  return rule.frequency??(rule.days.length===7?'daily':'weekly');
+}
+function repeatsOn(rule,date){
+  const frequency=ruleFrequency(rule);
+  if(frequency==='daily')return true;
+  if(frequency==='weekly')return rule.days.includes(date.getDay());
+  return date.getDate()===Math.min(rule.day,daysInMonth(date));
+}
+function seriesOf(rule){
+  return rule.seriesId??rule.id;
+}
+function routineActive(group,rule,stamp){
+  if(!rule || stamp<rule.start || rule.skipped.includes(stamp))return false;
+  const deletedFrom=group.routineEnds?.[seriesOf(rule)];
+  return (!rule.until || stamp<rule.until) && (!deletedFrom || stamp<deletedFrom);
+}
+function itemsOn(group,date){
+  const stamp=dayKey(date);
+  const items=[];
+  const generated=new Map();
+  const rules=group.routines??[];
+  const ruleById=new Map(rules.map(rule=>[rule.id,rule]));
+  for(const item of group.items){
+    if(item.date!==stamp)continue;
+    if(item.routineId && !routineActive(group,ruleById.get(item.routineId),stamp))continue;
+    if(item.routineId && item.id===item.routineId+'-'+stamp)generated.set(item.routineId,item);
+    else items.push(item);
+  }
+  const existing=new Set(items.map(item=>item.routineId));
+  for(const rule of rules){
+    if(!routineActive(group,rule,stamp) || !repeatsOn(rule,date) || existing.has(rule.id))continue;
+    items.push(generated.get(rule.id) || {id:rule.id+'-'+stamp,routineId:rule.id,text:rule.text,date:stamp,done:false});
+  }
+  const positions=new Map((group.order?.[stamp] || []).map((id,index)=>[id,index]));
+  return items.sort((a,b)=>(positions.get(a.id)??positions.size)-(positions.get(b.id)??positions.size));
+}
 function chooseDate(date){
   selected=date;
-  renderCalendar(date);
+  visibleMonth=monthlyDate(date);
+  renderCalendar();
+  renderTasks();
+}
+function renderTasks(){
+  dateTitle.textContent=dateFormat.format(selected)+' 할 일';
   groups.replaceChildren();
   data.forEach(appendGroup);
 }
-function renderCalendar(date){
-  const markers=new Map();
-  for(const group of data){
-    for(const dateKey of new Set(group.items.map(item=>item.date))){
-      if(!markers.has(dateKey))markers.set(dateKey,[]);
-      markers.get(dateKey).push(group.emoji);
-    }
-  }
-  const days=document.querySelector('#days');
+function renderCalendar(){
+  const today=dayKey(new Date());
+  const selectedStamp=dayKey(selected);
   days.replaceChildren();
-  document.querySelector('#month').textContent=date.toLocaleDateString('ko-KR',{year:'numeric',month:'long'});
+  document.querySelector('#month').textContent=visibleMonth.toLocaleDateString('ko-KR',{year:'numeric',month:'long'});
   for(const name of '일월화수목금토'){
     const label=document.createElement('span');
     if(name==='토')label.classList.add('saturday');
@@ -241,11 +426,14 @@ function renderCalendar(date){
     label.textContent=name;
     days.append(label);
   }
-  const first=new Date(date.getFullYear(),date.getMonth(),1,12);
-  const last=new Date(date.getFullYear(),date.getMonth()+1,0).getDate();
+  const first=monthlyDate(visibleMonth);
+  const last=daysInMonth(first);
   for(let number=1;number<=last;number++){
     const day=shifted(first,number-1);
+    const stamp=dayKey(day);
+    const isToday=stamp===today;
     const button=document.createElement('button');
+    button.dataset.date=stamp;
     if(day.getDay()===6)button.classList.add('saturday');
     if(day.getDay()===0)button.classList.add('sunday');
     if(number===1)button.style.gridColumnStart=String(first.getDay()+1);
@@ -253,7 +441,8 @@ function renderCalendar(date){
     numeral.className='numeral';
     numeral.textContent=number;
     button.append(numeral);
-    const icons=markers.get(dayKey(day)) || [];
+    if(isToday)button.setAttribute('aria-current','date');
+    const icons=data.filter(group=>itemsOn(group,day).length).map(group=>group.emoji);
     if(icons.length){
       const strip=document.createElement('span');
       strip.className='markers';
@@ -266,47 +455,405 @@ function renderCalendar(date){
       button.append(strip);
     }
     const holidays=yearlyHolidays[day.getFullYear()];
-    const key=dayKey(day).slice(5);
-    const holiday=holidays && (holidays[key] || annualHolidays[key]);
+    const holiday=holidays && (holidays[stamp.slice(5)] || annualHolidays[stamp.slice(5)]);
     if(holiday){
       const caption=document.createElement('small');
       caption.textContent=holiday;
       button.append(caption);
       button.classList.add('holiday');
     }
-    button.setAttribute('aria-label',[day.toLocaleDateString('ko-KR',{dateStyle:'full'}),holiday,icons.length && '할 일이 있는 카테고리 '+icons.length+'개'].filter(Boolean).join(' '));
-    button.setAttribute('aria-pressed',String(number===date.getDate()));
-    button.onclick=()=>chooseDate(day);
+    button.setAttribute('aria-label',[isToday && '오늘',day.toLocaleDateString('ko-KR',{dateStyle:'full'}),holiday,icons.length && '할 일이 있는 카테고리 '+icons.length+'개'].filter(Boolean).join(' '));
+    button.setAttribute('aria-pressed',String(stamp===selectedStamp));
+    button.onclick=()=>{
+      chooseDate(day);
+      days.querySelector('[data-date="'+stamp+'"]').focus({preventScroll:true});
+    };
     days.append(button);
   }
 }
 function moveMonth(delta){
-  const end=new Date(selected.getFullYear(),selected.getMonth()+delta+1,0,12);
-  end.setDate(Math.min(selected.getDate(),end.getDate()));
-  chooseDate(end);
+  visibleMonth=monthlyDate(visibleMonth,delta);
+  renderCalendar();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    days.animate([{transform:'translateX('+(delta*14)+'px)',opacity:.6},{transform:'none',opacity:1}],{duration:160,easing:'ease-out'});
 }
 document.querySelector('#prev').onclick=()=>moveMonth(-1);
 document.querySelector('#next').onclick=()=>moveMonth(1);
+
+let swipe;
+let ignoreCalendarClickUntil=0;
+calendar.addEventListener('pointerdown',event=>{
+  if(event.isPrimary && event.button===0)swipe={id:event.pointerId,x:event.clientX,y:event.clientY,locked:false};
+});
+calendar.addEventListener('pointermove',event=>{
+  if(swipe?.id!==event.pointerId || swipe.locked)return;
+  const x=Math.abs(event.clientX-swipe.x),y=Math.abs(event.clientY-swipe.y);
+  if(y>12 && y>x){swipe=null;return}
+  if(x>12 && x>y*1.25){
+    swipe.locked=true;
+    calendar.setPointerCapture(event.pointerId);
+    calendar.classList.add('swiping');
+  }
+});
+calendar.addEventListener('pointerup',event=>{
+  if(swipe?.id!==event.pointerId)return;
+  const dx=event.clientX-swipe.x;
+  const dy=event.clientY-swipe.y;
+  if(swipe.locked)ignoreCalendarClickUntil=performance.now()+300;
+  if(Math.abs(dx)>=44 && Math.abs(dx)>Math.abs(dy)*1.2)moveMonth(dx<0?1:-1);
+  swipe=null;
+  calendar.classList.remove('swiping');
+});
+function cancelSwipe(){
+  swipe=null;
+  calendar.classList.remove('swiping');
+}
+calendar.addEventListener('pointercancel',cancelSwipe);
+calendar.addEventListener('lostpointercapture',event=>{
+  if(event.target===calendar && swipe?.id===event.pointerId)cancelSwipe();
+});
+calendar.addEventListener('click',event=>{
+  if(event.detail && performance.now()<ignoreCalendarClickUntil){event.preventDefault();event.stopPropagation()}
+},true);
+let wheelDistance=0,wheelTimer,wheelMoved=false;
+calendar.addEventListener('wheel',event=>{
+  const horizontal=event.shiftKey && !event.deltaX?event.deltaY:event.deltaX;
+  if(event.ctrlKey || !horizontal || (!event.shiftKey && Math.abs(horizontal)<=Math.abs(event.deltaY)))return;
+  event.preventDefault();
+  clearTimeout(wheelTimer);
+  wheelTimer=setTimeout(()=>{wheelDistance=0;wheelMoved=false},160);
+  if(wheelMoved)return;
+  wheelDistance+=horizontal*(event.deltaMode===1?16:event.deltaMode===2?calendar.clientWidth:1);
+  if(Math.abs(wheelDistance)<32)return;
+  wheelMoved=true;
+  moveMonth(wheelDistance>0?1:-1);
+},{passive:false});
+let noticeTimer;
+function announce(message){
+  clearTimeout(noticeTimer);
+  notice.textContent=message;
+  noticeTimer=setTimeout(()=>{notice.textContent=''},3600);
+}
 function save(){
   ensureIds();
-  renderCalendar(selected);
   setTimeout(sync,0);
-  try{localStorage.setItem(key,JSON.stringify(data));notice.textContent=''}
-  catch{notice.textContent='이 브라우저에서는 변경 사항을 저장할 수 없어요.'}
+  try{localStorage.setItem(key,JSON.stringify(data))}
+  catch{announce('이 브라우저에서는 변경 사항을 저장할 수 없어요.')}
+  renderCalendar();
+}
+const actions=document.querySelector('#task-actions');
+const actionsTitle=document.querySelector('#task-actions-title');
+const settingsPanel=document.querySelector('#task-settings-panel');
+const deletePanel=document.querySelector('#routine-delete-panel');
+const deleteForm=document.querySelector('#delete-routine-form');
+const confirmDelete=document.querySelector('#confirm-routine-delete');
+const removeTask=document.querySelector('#remove-task');
+const routineForm=document.querySelector('#routine-form');
+const weekdays=document.querySelector('#routine-weekdays');
+const routineNote=document.querySelector('#routine-note');
+const tomorrowButton=document.querySelector('#move-tomorrow');
+const tomorrowNote=document.querySelector('#tomorrow-note');
+const routineDays=Array.from('일월화수목금토',(day,index)=>{
+  const label=document.createElement('label');
+  const input=document.createElement('input');
+  input.type='checkbox';
+  input.value=index;
+  const caption=document.createElement('span');
+  caption.textContent=day;
+  label.append(input,caption);
+  weekdays.querySelector('.routine-days').append(label);
+  return input;
+});
+let activeTask;
+let actionTrigger;
+document.querySelector('#action-close').onclick=()=>actions.close();
+removeTask.append(document.querySelector('#trash-icon').content.cloneNode(true));
+actions.addEventListener('click',event=>{
+  if(event.target!==actions)return;
+  const box=actions.getBoundingClientRect();
+  if(event.clientX<box.left || event.clientX>box.right || event.clientY<box.top || event.clientY>box.bottom)actions.close();
+});
+actions.addEventListener('close',()=>{
+  if(actions.open)return;
+  if(actionTrigger?.isConnected)actionTrigger.focus({preventScroll:true});
+  else groups.querySelector('.open-task')?.focus({preventScroll:true});
+  activeTask=null;
+  actionTrigger=null;
+});
+actions.addEventListener('cancel',event=>{
+  if(deletePanel.hidden)return;
+  event.preventDefault();
+  returnToTaskSettings();
+});
+function setDeleteMode(open){
+  actionsTitle.textContent=open?'루틴 삭제':'할 일 설정';
+  settingsPanel.hidden=open;
+  removeTask.hidden=open;
+  deletePanel.hidden=!open;
+}
+function returnToTaskSettings(){
+  setDeleteMode(false);
+  removeTask.focus();
+}
+function storeItem(group,item){
+  if(!group.items.includes(item))group.items.push(item);
+}
+function ruleFor(group,item){
+  return group.routines?.find(rule=>rule.id===item.routineId);
+}
+function skipOccurrence(group,item){
+  const rule=ruleFor(group,item);
+  if(rule && !rule.skipped.includes(item.date))rule.skipped.push(item.date);
+}
+function truncateRoutine(group,rule,from,keepItem){
+  const seriesId=seriesOf(rule);
+  const affected=new Set();
+  group.routines=group.routines.filter(segment=>{
+    if(seriesOf(segment)!==seriesId || (segment.until && segment.until<=from))return true;
+    affected.add(segment.id);
+    if(segment.start>=from)return false;
+    segment.until=from;
+    return true;
+  });
+  group.items=group.items.filter(item=>item===keepItem || item.date<from || !affected.has(item.routineId));
+}
+function openTaskActions(group,item,trigger){
+  activeTask={group,item,date:selected};
+  actionTrigger=trigger;
+  const rule=ruleFor(group,item);
+  setDeleteMode(false);
+  const deleteLabel=rule?'루틴 삭제':'할 일 삭제';
+  removeTask.title=deleteLabel;
+  removeTask.setAttribute('aria-label',deleteLabel);
+  document.querySelector('#action-task-name').textContent=group.emoji+' '+item.text;
+  const today=new Date();
+  const tomorrow=shifted(today,1);
+  const canMove=item.date===dayKey(today) && !item.done;
+  tomorrowButton.hidden=!canMove;
+  tomorrowNote.hidden=!canMove;
+  document.querySelector('#tomorrow-date').textContent=dateFormat.format(tomorrow);
+  const existing=rule && itemsOn(group,tomorrow).some(next=>next.routineId===rule.id);
+  tomorrowNote.textContent=existing?'내일 목록에 있는 같은 루틴으로 이어져요.':'오늘 목록에서 내일 목록으로 옮겨요.';
+  const frequency=ruleFrequency(rule);
+  routineForm.elements.repeat.value=frequency;
+  for(const input of routineDays){
+    const day=Number(input.value);
+    input.checked=frequency==='weekly'?rule.days.includes(day):day===selected.getDay();
+  }
+  refreshRoutine();
+  actions.showModal();
+}
+function selectedWeekdays(){
+  return routineDays.filter(input=>input.checked).map(input=>Number(input.value));
+}
+function refreshRoutine(){
+  const frequency=routineForm.elements.repeat.value;
+  const rule=ruleFor(activeTask.group,activeTask.item);
+  const missingWeekdays=frequency==='weekly' && !selectedWeekdays().length;
+  weekdays.hidden=frequency!=='weekly';
+  document.querySelector('#save-routine').disabled=missingWeekdays;
+  if(frequency==='monthly'){
+    const day=ruleFrequency(rule)==='monthly'?rule.day:activeTask.date.getDate();
+    routineNote.textContent='매월 '+day+'일에 반복돼요.'+(day>28?' 해당 날짜가 없는 달에는 마지막 날에 표시해요.':'');
+  }else if(missingWeekdays){
+    routineNote.textContent='반복할 요일을 하나 이상 선택해 주세요.';
+  }else if(frequency==='none'){
+    routineNote.textContent=rule?'이 날짜 이후의 반복을 중지해요.':'';
+  }else{
+    routineNote.textContent=dateFormat.format(activeTask.date)+'부터 '+(frequency==='daily'?'매일':'선택한 요일에')+' 반복돼요.';
+  }
+}
+routineForm.onchange=refreshRoutine;
+routineForm.onsubmit=event=>{
+  event.preventDefault();
+  const {group,item,date}=activeTask;
+  const current=ruleFor(group,item);
+  const frequency=routineForm.elements.repeat.value;
+  const days=frequency==='weekly'?selectedWeekdays():[];
+  if(frequency==='weekly' && !days.length)return;
+  if(ruleFrequency(current)===frequency && (frequency!=='weekly' || current.days.join()===days.join())){
+    actions.close();
+    return;
+  }
+  if(current){
+    truncateRoutine(group,current,item.date,item);
+    delete item.routineId;
+  }
+  if(frequency!=='none'){
+    const rule={id:makeId(),text:item.text,frequency,start:item.date,skipped:[]};
+    if(current && !group.routineEnds?.[seriesOf(current)])rule.seriesId=seriesOf(current);
+    if(frequency==='weekly')rule.days=days;
+    if(frequency==='monthly')rule.day=date.getDate();
+    (group.routines??=[]).push(rule);
+    item.routineId=rule.id;
+  }
+  storeItem(group,item);
+  actions.close();
+  save();
+  renderTasks();
+  announce(frequency==='none'?'반복을 중지했어요.':'루틴을 저장했어요.');
+};
+tomorrowButton.onclick=()=>{
+  const {group,item}=activeTask;
+  const tomorrow=shifted(new Date(),1);
+  const existing=item.routineId && itemsOn(group,tomorrow).some(next=>next.routineId===item.routineId);
+  skipOccurrence(group,item);
+  if(existing)group.items=group.items.filter(other=>other!==item);
+  else{
+    delete item.routineId;
+    item.date=dayKey(tomorrow);
+    storeItem(group,item);
+  }
+  actions.close();
+  save();
+  renderTasks();
+  announce(dateFormat.format(tomorrow)+' 목록으로 옮겼어요.');
+};
+function deleteActiveTask(scope){
+  const {group,item}=activeTask;
+  if(scope==='future'){
+    const rule=ruleFor(group,item);
+    const seriesId=seriesOf(rule);
+    const ends=group.routineEnds??={};
+    if(!ends[seriesId] || item.date<ends[seriesId])ends[seriesId]=item.date;
+    truncateRoutine(group,rule,item.date);
+  }else{
+    skipOccurrence(group,item);
+    group.items=group.items.filter(other=>other!==item);
+  }
+  actions.close();
+  save();
+  renderTasks();
+  announce(scope==='future'?'이 날짜부터 루틴을 삭제했어요.':'할 일을 삭제했어요.');
+}
+removeTask.onclick=()=>{
+  const {group,item,date}=activeTask;
+  if(!ruleFor(group,item)){
+    deleteActiveTask('occurrence');
+    return;
+  }
+  deleteForm.reset();
+  confirmDelete.disabled=true;
+  document.querySelector('#delete-scope-title').textContent=dateFormat.format(date)+' 기준으로 삭제';
+  setDeleteMode(true);
+  deleteForm.querySelector('input').focus();
+};
+document.querySelector('#cancel-routine-delete').onclick=returnToTaskSettings;
+deleteForm.onchange=()=>{
+  confirmDelete.disabled=!deleteForm.elements.scope.value;
+};
+deleteForm.onsubmit=event=>{
+  event.preventDefault();
+  const scope=deleteForm.elements.scope.value;
+  if(scope)deleteActiveTask(scope);
+};
+function attachSort(container,element,grip,onMove){
+  grip.onkeydown=event=>{
+    if(!['ArrowUp','ArrowDown'].includes(event.key))return;
+    event.preventDefault();
+    const to=Array.from(container.children).indexOf(element)+(event.key==='ArrowUp'?-1:1);
+    if(container.children[to])onMove(to);
+    grip.focus();
+  };
+  grip.onpointerdown=event=>{
+    if(event.button!==0 || !event.isPrimary)return;
+    const pointer=event.pointerId;
+    const siblings=Array.from(container.children);
+    const from=siblings.indexOf(element);
+    if(siblings.length<2)return;
+    const startY=event.clientY;
+    const startScroll=window.scrollY;
+    const rects=siblings.map(row=>row.getBoundingClientRect());
+    const original=rects[from];
+    const stride=original.height+rects[1].top-rects[0].bottom;
+    let y=startY,to=from,frame,active=false;
+    function paint(){
+      const distance=y-startY+window.scrollY-startScroll;
+      const offset=Math.max(rects[0].top-original.top,Math.min(rects.at(-1).bottom-original.bottom,distance));
+      to=from;
+      rects.forEach((rect,index)=>{
+        const middle=rect.top+rect.height/2;
+        if(index<from && original.top+offset<middle)to=Math.min(to,index);
+        if(index>from && original.bottom+offset>middle)to=index;
+      });
+      siblings.forEach((row,index)=>{
+        let shift=0;
+        if(index===from)shift=offset;
+        else if(index>from && index<=to)shift=-stride;
+        else if(index<from && index>=to)shift=stride;
+        row.style.transform='translateY('+shift+'px)';
+      });
+    }
+    function track(){
+      const edge=52;
+      if(y<edge)window.scrollBy(0,-Math.min(9,(edge-y)/5));
+      else if(y>innerHeight-edge)window.scrollBy(0,Math.min(9,(y-innerHeight+edge)/5));
+      paint();
+      frame=requestAnimationFrame(track);
+    }
+    function finish(e){
+      if(e.pointerId!==pointer)return;
+      cancelAnimationFrame(frame);
+      if(active && e.type==='pointerup'){y=e.clientY;paint()}
+      const top=element.getBoundingClientRect().top;
+      grip.onpointermove=grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=null;
+      container.classList.remove('sorting');
+      element.classList.remove('moving');
+      siblings.forEach(row=>row.style.removeProperty('transform'));
+      if(active && e.type==='pointerup' && to!==from)onMove(to);
+      const rest=top-element.getBoundingClientRect().top;
+      if(active && rest && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        element.animate([{transform:'translateY('+rest+'px)'},{transform:'none'}],{duration:160,easing:'ease-out'});
+    }
+    grip.setPointerCapture(pointer);
+    grip.onpointermove=e=>{
+      if(e.pointerId!==pointer)return;
+      y=e.clientY;
+      if(!active && Math.abs(y-startY)>=4){
+        active=true;
+        container.classList.add('sorting');
+        element.classList.add('moving');
+        track();
+      }
+    };
+    grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=finish;
+  };
+}
+function moveElement(list,element,to){
+  const before=Array.from(list.children).indexOf(element);
+  if(to<before)list.children[to].before(element);
+  if(to>before)list.children[to].after(element);
 }
 function appendTask(list,group,item){
   const row=document.querySelector('#task').content.firstElementChild.cloneNode(true);
+  row.dataset.id=item.id;
+  row.append(document.querySelector('#task-tools').content.cloneNode(true));
   const check=row.querySelector('input');
-  check.checked=item.done;
   const edit=row.querySelector('.task-text');
-  edit.textContent=item.text;
-  check.setAttribute('aria-label',item.text+' 완료');
-  check.onchange=()=>{item.done=check.checked;save()};
-  row.querySelector('[aria-label="할 일 삭제"]').onclick=()=>{
-    group.items.splice(group.items.indexOf(item),1);
-    row.remove();
+  const options=row.querySelector('.task-options');
+  const grip=row.querySelector('.task-grip');
+  function showText(){
+    const text=document.createElement('span');
+    text.textContent=item.text;
+    edit.replaceChildren(text);
+    if(item.routineId)edit.append(document.querySelector('#repeat-icon').content.cloneNode(true));
+    check.setAttribute('aria-label',item.text+' 완료');
+    options.setAttribute('aria-label',item.text+' 설정');
+    grip.setAttribute('aria-label',item.text+' 순서 변경, 위아래 방향키로 이동');
+  }
+  showText();
+  check.checked=item.done;
+  check.onchange=()=>{
+    item.done=check.checked;
+    storeItem(group,item);
     save();
   };
+  options.onclick=()=>openTaskActions(group,item,options);
+  attachSort(list,row,grip,to=>{
+    moveElement(list,row,to);
+    (group.order??={})[item.date]=Array.from(list.children,child=>child.dataset.id);
+    save();
+  });
   edit.onclick=()=>{
     const editor=document.querySelector('#task-editor').content.firstElementChild.cloneNode(true);
     const input=editor.querySelector('input');
@@ -327,8 +874,8 @@ function appendTask(list,group,item){
       const text=input.value.trim();
       if(!text){input.focus();return}
       item.text=text;
-      edit.textContent=text;
-      check.setAttribute('aria-label',text+' 완료');
+      storeItem(group,item);
+      showText();
       close();
       save();
     };
@@ -362,91 +909,19 @@ function appendGroup(group){
   };
   const grip=section.querySelector('.grip');
   grip.setAttribute('aria-label',group.name+' 순서 변경, 위아래 방향키로 이동');
-  function move(to){
+  attachSort(groups,section,grip,to=>{
     const from=data.indexOf(group);
-    if(to===from || to<0 || to>=data.length)return;
-    const target=groups.children[to];
-    if(to<from)target.before(section);
-    else target.after(section);
+    moveElement(groups,section,to);
     data.splice(from,1);
     data.splice(to,0,group);
     save();
-  }
-  grip.onkeydown=event=>{
-    if(!['ArrowUp','ArrowDown'].includes(event.key))return;
-    event.preventDefault();
-    move(data.indexOf(group)+(event.key==='ArrowUp'?-1:1));
-    grip.focus();
-  };
-  grip.onpointerdown=event=>{
-    if(event.button!==0 || !event.isPrimary)return;
-    const id=event.pointerId;
-    const cards=Array.from(groups.children);
-    const origin=cards.indexOf(section);
-    const startY=event.clientY;
-    const startScroll=window.scrollY;
-    const boxes=cards.map(card=>card.getBoundingClientRect());
-    const gap=cards.length>1?boxes[1].top-boxes[0].bottom:0;
-    const stride=boxes[origin].height+gap;
-    let y=startY, target=origin, frame, active=false;
-    function paint(){
-      const delta=y-startY+window.scrollY-startScroll;
-      const offset=Math.max(boxes[0].top-boxes[origin].top,
-        Math.min(boxes.at(-1).bottom-boxes[origin].bottom,delta));
-      target=origin;
-      boxes.forEach((box,i)=>{
-        const middle=box.top+box.height/2;
-        if(i<origin && boxes[origin].top+offset<middle)target=Math.min(target,i);
-        if(i>origin && boxes[origin].bottom+offset>middle)target=i;
-      });
-      cards.forEach((card,i)=>{
-        let shift=0;
-        if(i===origin)shift=offset;
-        else if(i>origin && i<=target)shift=-stride;
-        else if(i<origin && i>=target)shift=stride;
-        card.style.transform='translateY('+shift+'px)';
-      });
-    }
-    function track(){
-      const edge=52;
-      if(y<edge)window.scrollBy(0,-Math.min(9,(edge-y)/5));
-      else if(y>innerHeight-edge)window.scrollBy(0,Math.min(9,(y-innerHeight+edge)/5));
-      paint();
-      frame=requestAnimationFrame(track);
-    }
-    function finish(e){
-      if(e.pointerId!==id)return;
-      cancelAnimationFrame(frame);
-      if(active && e.type==='pointerup'){y=e.clientY;paint()}
-      const top=section.getBoundingClientRect().top;
-      grip.onpointermove=grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=null;
-      groups.classList.remove('sorting');
-      section.classList.remove('moving');
-      cards.forEach(card=>card.style.removeProperty('transform'));
-      if(active && e.type==='pointerup')move(target);
-      const rest=top-section.getBoundingClientRect().top;
-      if(active && rest && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-        section.animate([{transform:'translateY('+rest+'px)'},{transform:'none'}],{duration:160,easing:'ease-out'});
-    }
-    grip.setPointerCapture(id);
-    grip.onpointermove=e=>{
-      if(e.pointerId!==id)return;
-      y=e.clientY;
-      if(!active && Math.abs(y-startY)>=4){
-        active=true;
-        groups.classList.add('sorting');
-        section.classList.add('moving');
-        track();
-      }
-    };
-    grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=finish;
-  };
-  group.items.filter(item=>item.date===dayKey(selected)).forEach(item=>appendTask(list,group,item));
+  });
+  itemsOn(group,selected).forEach(item=>appendTask(list,group,item));
   section.querySelector('form').onsubmit=event=>{
     event.preventDefault();
     const text=field.value.trim();
     if(!text)return;
-    const item={text,done:false,date:dayKey(selected)};
+    const item={id:makeId(),text,done:false,date:dayKey(selected)};
     group.items.push(item);
     appendTask(list,group,item);
     field.value='';
@@ -494,7 +969,7 @@ function renderSettings(){
     row.append(input,picker(entry.emoji,value=>{entry.emoji=value}));
     function action(label,disabled,run){
       const button=document.createElement('button');
-      button.append(document.querySelector('#task').content.querySelector('button svg').cloneNode(true));
+      button.append(document.querySelector('#trash-icon').content.cloneNode(true));
       button.setAttribute('aria-label',entry.name+' '+label);
       button.title=label;
       button.disabled=disabled;
@@ -502,7 +977,7 @@ function renderSettings(){
       row.append(button);
     }
     action('삭제',false,()=>{
-      if(entry.items.length && !confirm('저장하면 이 카테고리의 할 일 '+entry.items.length+'개도 삭제돼요. 삭제할까요?'))return;
+      if((entry.items.length || entry.routines?.length) && !confirm('저장하면 이 카테고리의 할 일과 루틴도 삭제돼요. 삭제할까요?'))return;
       draft.splice(index,1);
       renderSettings();
     });
@@ -573,7 +1048,8 @@ document.querySelector('#nickname-form').onsubmit=event=>{
   }catch{profileStatus.textContent='이 브라우저에서 저장할 수 없어요.'}
 };
 const syncKey='personal-todo-sync-v1';
-let link=JSON.parse(localStorage.getItem(syncKey)||'null');
+let link=null;
+try{link=JSON.parse(localStorage.getItem(syncKey)||'null')}catch{}
 let busy=false;
 const statusText=document.querySelector('#sync-description');
 function labelSync(message){
@@ -581,8 +1057,8 @@ function labelSync(message){
 }
 function ensureIds(){
   for(const group of data){
-    group.id??=crypto.randomUUID();
-    for(const item of group.items)item.id??=crypto.randomUUID();
+    group.id??=makeId();
+    for(const item of group.items)item.id??=makeId();
   }
 }
 async function listRequest(code,method='GET',body){
@@ -591,6 +1067,29 @@ async function listRequest(code,method='GET',body){
   if(!result.ok)throw Object.assign(new Error(),{status:result.status});
   return result.json();
 }
+function sameValue(first,second){
+  if(first===second)return true;
+  if(!first || !second || typeof first!=='object' || typeof second!=='object' ||
+     Array.isArray(first)!==Array.isArray(second))return false;
+  const keys=Object.keys(first);
+  return keys.length===Object.keys(second).length &&
+    keys.every(key=>Object.hasOwn(second,key) && sameValue(first[key],second[key]));
+}
+function mergeOrders(base={},local={},remote={}){
+  const order={...remote};
+  for(const [date,ids] of Object.entries(local)){
+    if(!sameValue(ids,base[date]))order[date]=ids;
+  }
+  return order;
+}
+function mergeRoutineEnds(local={},remote={}){
+  const ends={...remote};
+  for(const [id,date] of Object.entries(local)){
+    if(!ends[id] || date<ends[id])ends[id]=date;
+  }
+  return ends;
+}
+
 // Replay only local changes since the last acknowledged snapshot over the latest server copy.
 function mergeRows(base,local,remote){
   const byId=rows=>new Map(rows.map(row=>[row.id,row]));
@@ -604,9 +1103,16 @@ function mergeRows(base,local,remote){
     if(b && (!l || !r))continue;
     if(!l || !r){merged.push(l || r);continue}
     const row={...r};
-    for(const field of Object.keys(l)){
-      if(field==='items')row.items=mergeRows(b?.items||[],l.items,r.items);
-      else if(!b || l[field]!==b[field])row[field]=l[field];
+    for(const field of new Set([...Object.keys(b??{}),...Object.keys(l)])){
+      if(field==='items' || field==='routines')row[field]=mergeRows(b?.[field]??[],l[field]??[],r[field]??[]);
+      else if(field==='order')row.order=mergeOrders(b?.order,l.order,r.order);
+      else if(field==='routineEnds')row.routineEnds=mergeRoutineEnds(l.routineEnds,r.routineEnds);
+      else if(field==='skipped')row.skipped=Array.from(new Set([...(r.skipped??[]),...(l.skipped??[])]));
+      else if(field==='until' && l.until && r.until)row.until=l.until<r.until?l.until:r.until;
+      else if(!sameValue(l[field],b?.[field])){
+        if(Object.hasOwn(l,field))row[field]=l[field];
+        else delete row[field];
+      }
     }
     merged.push(row);
   }
@@ -614,15 +1120,19 @@ function mergeRows(base,local,remote){
 }
 function acceptSnapshot(code,server,base){
   const merged=mergeRows(base,data,server.categories);
-  const changed=JSON.stringify(merged)!==JSON.stringify(data);
+  const changed=!sameValue(merged,data);
   localStorage.setItem(key,JSON.stringify(merged));
   const next={code,revision:server.revision,base:structuredClone(server.categories)};
   localStorage.setItem(syncKey,JSON.stringify(next));
   link=next;
-  if(changed){data=merged;chooseDate(selected)}
+  if(changed){
+    data=merged;
+    renderCalendar();
+    renderTasks();
+  }
 }
 function editing(){
-  return document.querySelector('#manage').open || groups.querySelector('.moving,form:not([hidden])');
+  return actions.open || document.querySelector('#manage').open || groups.querySelector('.moving,form:not([hidden])');
 }
 async function sync(){
   if(!link || busy || document.hidden || editing())return;
@@ -631,11 +1141,12 @@ async function sync(){
     const current=await listRequest(link.code);
     if(editing())return;
     const merged=mergeRows(link.base,data,current.categories);
-    if(JSON.stringify(merged)===JSON.stringify(current.categories)){
+    if(sameValue(merged,current.categories)){
       acceptSnapshot(link.code,current,link.base);
     }else{
       const sent=structuredClone(data);
       const saved=await listRequest(link.code,'PUT',{revision:current.revision,categories:merged});
+      if(editing())return;
       acceptSnapshot(link.code,saved,sent);
     }
     labelSync('이 기기가 연결됐어요. 할 일과 카테고리를 동기화해요.');
@@ -686,7 +1197,7 @@ setInterval(sync,15000);
 window.addEventListener('focus',sync);
 window.addEventListener('online',sync);
 if(link)labelSync('이 기기는 개인 코드로 연결돼 있어요.');
-chooseDate(selected);
 save();
+renderTasks();
 </script>
 </html>
