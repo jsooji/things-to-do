@@ -1,11 +1,219 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="glass">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Things To Do</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22 viewBox=%222 1 54 54%22 fill=%22none%22%3E%3Cg transform=%22rotate%289 30 28%29%22%3E%3Cpath d=%22M51 28c0 14-10 22-24 21C13 48 5 39 6 26 7 13 17 6 30 7c14 1 23 10 21 21Z%22 fill=%22%23ffdf62%22/%3E%3Cg stroke=%22%23705331%22 stroke-linecap=%22round%22 stroke-width=%223%22%3E%3Cpath d=%22m20 21 .3 2m15-3 .2 2M16 30q12 17 25-2%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+<!--
+License for the embedded Google Material Symbols Rounded font files
+
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+-->
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#30372e;font:16px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}main{max-width:680px;margin:auto;padding:56px 16px}header,section>div,form,li{display:flex;align-items:center;gap:10px}header,section>div{justify-content:space-between}header{margin-bottom:26px}h1{font-size:30px;letter-spacing:-1.4px;margin:0}h2{font-size:18px;margin:0;overflow-wrap:anywhere}section{background:white;border:1px solid #dedfd7;border-radius:16px;padding:20px;margin:12px 0}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:8px 12px;background:#eef1ea;color:#40503b;flex:none}header button,form button{background:#455c40;color:white}form{margin-top:12px}input[type=text]{min-width:0;flex:1;padding:9px;border:1px solid #d5d8ce;border-radius:8px}ul{padding:0;list-style:none;margin:0}li{border-bottom:1px solid #eeeee8;padding:9px 0}label{display:flex;align-items:center;gap:9px;overflow-wrap:anywhere;min-width:0;flex:1}input[type=checkbox]{width:19px;height:19px;accent-color:#455c40;flex:none}input:checked+span{text-decoration:line-through;color:#74766f}li button{background:none;color:#73766f;font-size:13px}button:focus-visible,input:focus-visible{outline:3px solid #87a87c}#notice{color:#904121}
-header{flex-wrap:wrap}nav{display:flex;gap:6px}nav button{font-size:14px}nav button:last-child{background:#e7eae1;color:#394532}dialog{width:min(440px,calc(100% - 32px));border:1px solid #dedfd7;border-radius:16px;padding:20px;color:inherit}dialog::backdrop{background:#242a2455}dialog header{margin-bottom:12px}dialog li{flex-wrap:wrap}dialog li input{flex-basis:100%!important}button:disabled{opacity:.4}dialog footer{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+header{flex-wrap:wrap}dialog{width:min(440px,calc(100% - 32px));border:1px solid #dedfd7;border-radius:16px;padding:20px;color:inherit}dialog::backdrop{background:#242a2455}dialog header{margin-bottom:12px}dialog li{flex-wrap:wrap}dialog li input{flex-basis:100%!important}button:disabled{opacity:.4}dialog footer{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 #calendar{display:block}#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}#days button{padding:6px 0;white-space:pre-line}#days [aria-pressed=true]{background:#455c40;color:white}.arrows{display:flex;gap:4px}select{font:inherit;padding:6px;border:1px solid #d5d8ce;background:white;border-radius:8px}
 [hidden]{display:none!important}#days>span{text-align:center;font-size:13px;color:#73766f}#days button{min-height:36px}
 
@@ -13,11 +221,10 @@ html{overflow-y:scroll}
 @supports(scrollbar-gutter:stable){html{overflow-y:auto;scrollbar-gutter:stable}}
 :root{--ink:#473e36;--paper:#fffbed;--pink:#ffbec8;--mint:#a5e9db}
 body{color:var(--ink);background-color:#fff0e5;background-image:radial-gradient(#92764e22 .65px,transparent .8px);background-size:5px 5px}
-main{box-sizing:border-box;max-width:716px;margin:32px auto;padding:36px clamp(16px,5vw,52px) 48px;background:var(--paper);box-shadow:0 3px 22px #795f3820;border-radius:3px 7px 4px 3px}
+main{box-sizing:border-box;max-width:var(--app-width);margin:32px auto;padding:36px var(--content-right) 48px var(--content-left);background:var(--paper);box-shadow:0 3px 22px #795f3820;border-radius:3px 7px 4px 3px}
 main>header{align-items:flex-start;gap:16px;margin:0 0 22px}
 h1{display:flex;align-items:center;gap:14px;width:100%;line-height:1.05}
 .smile{width:clamp(34px,7vw,52px);flex:none;transform:rotate(9deg)}
-nav button,nav button:last-child{border:1px solid #d8cbb5;background:transparent;color:var(--ink);border-radius:16px;font-weight:550}
 #calendar{border:1px solid #f0d6ba;border-radius:12px 9px 15px 8px;background:#fffefa;margin:0 0 28px;padding:16px}
 #month{font-size:18px}#calendar button,.arrows button{background:transparent;color:var(--ink)}
 #days button{min-height:34px;padding:0;font-variant-numeric:tabular-nums}
@@ -30,9 +237,8 @@ nav button,nav button:last-child{border:1px solid #d8cbb5;background:transparent
 #groups input[type=checkbox]:checked:after{content:"";width:8px;height:4px;border-left:1.8px solid #31594f;border-bottom:1.8px solid #31594f;transform:translateY(-1px) rotate(-45deg)}
 #groups input[type=text]{background:#fffdf6}dialog{background:var(--paper)}
 @media(max-width:720px){main{margin:0 auto;min-height:100vh;box-shadow:none}body{background:var(--paper)}}
-@media(max-width:420px){main{padding:24px 16px}#calendar{padding:12px}.arrows{gap:0}}
+@media(max-width:420px){main{padding-block:24px}#calendar{padding:12px}.arrows{gap:0}}
 .calendar-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;width:100%}
-.calendar-toolbar nav{margin-inline-start:auto}
 .month-controls{display:flex;align-items:center;gap:4px;white-space:nowrap}
 .month-controls button{width:32px;height:36px;padding:0;background:transparent;color:var(--ink);font-size:22px}
 #month{font-variant-numeric:tabular-nums}
@@ -42,15 +248,8 @@ main>header{margin-bottom:12px}
 @media(max-width:440px){
   .month-controls{gap:0}.month-controls button{width:24px}
   #month{font-size:15px}
-  .calendar-toolbar nav{gap:4px}.calendar-toolbar nav button{font-size:13px;padding:8px 6px}
 }
-.arrows{align-items:center}.arrows .grip{width:44px;height:44px;display:grid;place-items:center;touch-action:none;cursor:grab;color:#81715d}
-#groups .moving{background:#fff9e2}.moving .grip{cursor:grabbing}
-#groups.sorting{user-select:none;overflow-anchor:none}
-#groups.sorting section{transition:transform 170ms ease-out}
-#groups.sorting .moving{position:relative;z-index:1;transition:none;box-shadow:0 5px 14px #795f381a}
-@media(prefers-reduced-motion:reduce){#groups.sorting section{transition:none}}
-#groups:empty::after{content:"＋ 카테고리를 눌러 첫 카테고리를 만들어 보세요.";display:block;text-align:center;padding:24px 0;color:#685f55;font-size:14px}
+.arrows{align-items:center}
 .wordmark{display:block;width:clamp(178px,46vw,290px);max-width:calc(100% - 66px);height:auto;fill:#201d19}
 #days .holiday{color:#9b403e}#days small{display:block;font-size:10px;line-height:1.3;overflow-wrap:anywhere}
 #days button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;min-width:0;min-height:39px}
@@ -59,12 +258,9 @@ main>header{margin-bottom:12px}
 #days [aria-pressed=true] .numeral{background:#ffe36c}
 #days .markers{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;width:100%;line-height:1.1;font-size:11px}
 #days small{white-space:normal;line-height:1.2}
-.ui-icon{display:block;flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .calendar-toolbar button,.arrows .open-task,#groups li>button{display:inline-flex;align-items:center;justify-content:center;gap:4px}
-.calendar-toolbar nav .ui-icon{width:16px;height:16px}
 .arrows .open-task{width:32px;height:32px;padding:0}
 #groups li>button{width:36px;height:36px;padding:0}
-@media(max-width:390px){.calendar-toolbar nav button{padding-inline:5px;font-size:12px}.month-controls{gap:0}}
 dialog .icon-trigger{display:inline-flex;align-items:center;gap:10px;background:#fffdf6;color:var(--ink);border:1px solid #aea99b;border-radius:10px;padding:9px 12px;font-size:20px}
 .icon-trigger::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:rotate(45deg)}
 .icon-dialog{background:#fffcf4;border:0;border-radius:24px;padding:20px;max-height:80vh;overflow:auto;box-shadow:0 8px 32px #453b302b}
@@ -72,16 +268,11 @@ dialog .icon-trigger{display:inline-flex;align-items:center;gap:10px;background:
 .icon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:4px}
 .icon-grid button{border:1px solid transparent;border-radius:12px;background:transparent;padding:0;min-height:44px;font-size:22px}
 .icon-grid button:hover{background:#f0eee4}.icon-grid button[aria-pressed=true]{background:#c9f4e9;border-color:#42665c}
-#add{background:#ffe2db;border-color:#ffbfb4;color:#773f3a}
-#settings{background:#efe5ff;border-color:#d7c4f1;color:#614779}
 #groups form button,.dialog-confirm{background:#b8efe2;color:#24574e}
 #groups h2,#groups li label span{min-width:0;overflow-wrap:anywhere}
 input[type=text]:focus{outline:3px solid #c8f478;outline-offset:1px;border-color:#80ad28;caret-color:#4b691c}
 #days .saturday{color:#426ab0}#days .sunday,#days .holiday{color:#b74456}
-main>header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
-.calendar-toolbar{grid-column:1/-1}#profile-open{display:flex;align-items:center;gap:5px;background:#efe5ff;color:#614779;border-radius:16px;font-size:13px}
-#profile{padding:clamp(16px,4vw,24px);border:1px solid #eddcc7;border-radius:20px;background:var(--paper);max-height:88dvh;overflow:auto}
-#profile header{margin-bottom:16px}#profile h2{color:#614779}
+#profile h2{color:#614779}
 #profile form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
 #nickname-form{background:#fffefa;border:1px solid #eddcc7;border-radius:16px;padding:14px}
 #profile label{display:grid;min-width:0;gap:5px;font-size:13px}
@@ -95,30 +286,21 @@ main>header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:ce
 #profile details>summary{padding:12px 14px;background:#ffe2db;color:#773f3a;cursor:pointer;font-weight:600}
 #profile #enter-code{border-color:#d7c4f1}#profile #enter-code>summary{background:#efe5ff;color:#614779}
 #profile details>p,#profile details>form{margin:12px 14px}
-#issue-code{margin:0 14px 12px}#sample-code:not(:empty){display:block;margin:0 14px 14px;font-family:monospace;overflow-wrap:anywhere}
-#profile-status{color:#24574e}#profile-status:empty{display:none}
-#add,#settings,#profile-open{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:36px;padding:0 10px;border:0;border-radius:16px;background:#efe5ff;color:#614779;font-size:13px;font-weight:550;line-height:1.2}
-:is(#add,#settings,#profile-open) .ui-icon{width:16px;height:16px}
-@media(max-width:440px){#add,#settings,#profile-open{padding-inline:6px;font-size:12px}}
-#profile-open{background:#f5f3ee;border-color:#dedbd4;color:#595853}
-#profile-open .ui-icon{color:#706e68}
-.profile-name{max-width:clamp(52px,16vw,130px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #groups .task-editor{width:100%;margin:0;gap:6px}#groups .task-editor [type=button]{background:#f5f3ee;color:#595853}
 #groups li>button.task-text{display:block;flex:1;min-width:0;width:auto;height:auto;min-height:36px;text-align:left;overflow-wrap:anywhere;color:var(--ink);font:inherit}#groups input:checked+.task-text{text-decoration:line-through;color:#74766f}
+/* Prototype controls inherit the calendar and card palette. */
 #calendar{touch-action:pan-y;overscroll-behavior-x:contain}
 #calendar.swiping{user-select:none}
 .calendar-toolbar{gap:6px}
 #days [aria-current=date][aria-pressed=false] .numeral{background:#e7e5e1;color:var(--ink);font-weight:750}
-#list-date{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 4px}
-#list-date h2{font-size:17px}
 #groups li{gap:4px}
 #groups li>input{margin:0 5px 0 0}
 #groups li>button.task-text{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:4px 6px;padding:5px 2px}
 #groups li>button.task-options,#groups li>button.task-grip{width:36px;height:44px;color:#81715d}
 .task-grip{touch-action:none;cursor:grab}
-.task-grip .ui-icon{width:16px;height:16px}
+.task-grip .material-symbol{width:16px;height:16px}
 .task-repeat{display:inline-flex;color:#614779}
-.task-repeat .ui-icon{width:15px;height:15px}
+.task-repeat .material-symbol{width:15px;height:15px}
 #groups ul.sorting{user-select:none;overflow-anchor:none}
 #groups ul.sorting li{transition:transform 170ms ease-out}
 #groups ul.sorting .moving{position:relative;z-index:2;background:#fff9e2;border-radius:8px;box-shadow:0 5px 14px #795f381a;transition:none}
@@ -131,13 +313,27 @@ main>header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:ce
 #action-task-name{margin:2px 0 0;color:#685f55;font-size:14px;overflow-wrap:anywhere}
 .task-action-buttons{display:flex;flex:none;gap:4px}
 .task-action-buttons button{width:32px;height:32px;padding:0;background:#f5f3ee;color:#595853}
-.task-action-buttons .ui-icon{margin:auto;width:17px;height:17px}
+.task-action-buttons .material-symbol{margin:auto;width:17px;height:17px}
 .task-action-buttons #remove-task{color:#9b403e}
-#move-tomorrow{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:8px 12px;text-align:left;background:#c9f4e9;color:#24574e;border:1px solid #85bfb3;border-radius:12px;font-size:14px;font-weight:700}
-#move-tomorrow>span:first-child{display:flex;align-items:center;gap:6px}
-#move-tomorrow .ui-icon{width:17px;height:17px}
-#tomorrow-date{font-size:12px;font-weight:550}
-#tomorrow-note{margin:6px 0 0;color:#685f55;font-size:13px}
+.task-move-button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:8px 12px;text-align:left;background:#c9f4e9;color:#24574e;border:1px solid #85bfb3;border-radius:12px;font-size:14px;font-weight:700}
+.task-move-button>span:first-child{display:flex;align-items:center;gap:6px}
+.task-move-button .material-symbol{width:17px;height:17px}
+.task-move-date{font-size:12px;font-weight:550}
+.task-move-note{margin:6px 0 0;color:#685f55;font-size:13px}
+#move-tomorrow{margin-top:8px}
+#move-other-day{margin-top:8px;background:#fffefa;color:var(--ink);border-color:#eddcc7}
+#move-other-day[aria-expanded=true]>.material-symbol{transform:rotate(180deg)}
+#reschedule-calendar{margin-top:6px;padding:8px;border:1px solid #eddcc7;border-radius:12px;background:#fffefa}
+#reschedule-calendar .month-controls{justify-content:space-between;margin-bottom:4px;font-size:14px}
+#reschedule-calendar .month-controls button{display:grid;place-items:center;width:36px}
+#reschedule-calendar .month-controls .material-symbol{width:17px;height:17px}
+#reschedule-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;font-size:13px}
+#reschedule-days>span{padding-block:3px;color:#685f55}
+#reschedule-days button{min-width:0;min-height:34px;padding:0;background:transparent;color:var(--ink)}
+#reschedule-days .saturday{color:#426ab0}
+#reschedule-days .sunday{color:#b74456}
+#reschedule-days [aria-current=date]{background:#e7e5e1;font-weight:750}
+#reschedule-days button:not(:disabled):is(:hover,:focus-visible){background:#efe5ff}
 #routine-form{display:block;margin:16px 0 0;padding-top:14px;border-top:1px solid #eddcc7}
 #routine-form fieldset{border:0;margin:0;padding:0;min-width:0}
 #routine-form fieldset+fieldset{margin-top:10px}
@@ -162,19 +358,299 @@ main>header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:ce
 .delete-scope-option strong{font-size:14px}
 .delete-scope-option small{color:#685f55;font-size:13px}
 #confirm-routine-delete{background:#ffe2db;color:#773f3a}
-#notice:not(:empty){position:fixed;z-index:3;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);margin:0;padding:10px 14px;border:1px solid #85bfb3;border-radius:12px;background:#c9f4e9;color:#24574e;font-size:14px;box-shadow:0 3px 18px #795f3820;pointer-events:none}
+#notice:not(:empty){position:fixed;z-index:3;bottom:calc(var(--tabs-space) + 12px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);margin:0;padding:10px 14px;border:1px solid #85bfb3;border-radius:12px;background:#c9f4e9;color:#24574e;font-size:14px;box-shadow:0 3px 18px #795f3820;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#task-actions[open]{animation:none}#groups ul.sorting li{transition:none}}
+
+/* Material Symbols Rounded by Google. Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0 */
+@font-face{
+  font-family:"Material Symbols Rounded";
+  src:url(data:font/woff2;base64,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) format("woff2");
+  font-style:normal;
+  font-weight:400;
+  font-display:block;
+}
+@font-face{
+  font-family:"Material Symbols Rounded Filled";
+  src:url(data:font/woff2;base64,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) format("woff2");
+  font-style:normal;
+  font-weight:400;
+  font-display:block;
+}
+.material-symbol{
+  display:inline-grid;place-items:center;flex:none;width:1em;height:1em;
+  font:400 24px/1 "Material Symbols Rounded";
+  font-feature-settings:"liga";white-space:nowrap;letter-spacing:0;direction:ltr;
+  -webkit-font-smoothing:antialiased;pointer-events:none;
+}
+.task-action-buttons .material-symbol,.task-move-button .material-symbol,
+#reschedule-calendar .material-symbol,.task-repeat .material-symbol{font-size:18px}
+.task-grip .material-symbol{font-size:20px}
+.task-options .material-symbol{font-size:22px}
+:root{
+  --app-width:716px;
+  --content-inset:clamp(16px,5vw,52px);
+  --content-left:max(var(--content-inset),env(safe-area-inset-left, 0px));
+  --content-right:max(var(--content-inset),env(safe-area-inset-right, 0px));
+  --tabs-height:60px;
+  --tabs-bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+  --tabs-space:calc(var(--tabs-height) + var(--tabs-bottom));
+}
+@media(max-width:420px){:root{--content-inset:16px}}
+html{scroll-padding-bottom:calc(var(--tabs-space) + 12px)}
+main{padding-bottom:calc(var(--tabs-space) + 24px)}
+main>.app-header{display:flex;justify-content:flex-start;align-items:center;margin-bottom:12px}
+.calendar-toolbar{margin-bottom:10px}
+#calendar{margin-bottom:12px}
+#categories-empty{padding:14px 0;color:#685f55;font-size:14px;text-align:center}
+main:has(#tasks-panel:not([hidden]) > #tasks-empty:not([hidden])){
+  display:flex;flex-direction:column;min-height:calc(100dvh - 32px);
+  margin-bottom:0;padding-bottom:var(--tabs-space);
+}
+@media(max-width:720px){
+  main:has(#tasks-panel:not([hidden]) > #tasks-empty:not([hidden])){min-height:100dvh}
+}
+#notice:empty{display:none}
+#tasks-panel:has(> #tasks-empty:not([hidden])){display:flex;flex:1;flex-direction:column}
+#tasks-panel:has(> #tasks-empty:not([hidden])) > #calendar{margin-bottom:0}
+#tasks-empty{
+  display:flex;flex:1;flex-direction:column;justify-content:center;
+  margin:0;padding:12px 0;border:0;background:transparent;
+}
+#tasks-empty>div{justify-content:center;gap:4px}
+#tasks-empty-title{color:#685f55;font-size:14px;font-weight:600;line-height:1.45;text-align:center}
+#tasks-empty .open-task{width:44px;height:44px;background:transparent}
+#tasks-empty .open-task .material-symbol{width:30px;height:30px;border-radius:50%;background:#c9f4e9;font-size:20px}
+#first-task-form{display:grid;gap:8px;width:min(100%,340px);margin:6px auto 0}
+.first-task-entry{display:flex;gap:6px}
+#first-task-category{justify-self:start;max-width:100%;background:#fffdf6;color:var(--ink)}
+#first-task-input{background:#fffdf6}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.app-panel h2{font-size:18px}
+#add{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:6px 10px;border-radius:12px;background:#efe5ff;color:#614779;font-size:14px;font-weight:650}
+#add .material-symbol{font-size:20px}
+#category-list{display:grid;gap:8px}
+#category-list li{gap:4px;min-width:0;padding:8px;border:1px solid #eddcc7;border-radius:14px;background:#fffefa}
+#category-list li input{flex:1 1 0;min-width:0;background:#fffdf6;color:var(--ink);font-size:14px}
+#category-list .icon-trigger,#category-list .category-grip,#category-list .category-delete{min-height:44px;padding:0}
+#category-list .icon-trigger{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:46px;background:#f5f3ee;font-size:18px}
+#category-list .category-grip,#category-list .category-delete{display:grid;place-items:center;width:44px}
+#category-list .category-grip{color:#81715d;cursor:grab;touch-action:none}
+#category-list .category-delete{color:#9b403e}
+#category-list.sorting{user-select:none;overflow-anchor:none}
+#category-list.sorting li{transition:transform 170ms ease-out}
+#category-list li.moving{position:relative;z-index:1;background:#fff9e2;transition:none}
+.panel-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.panel-actions button{min-height:40px}
+#profile form{margin:0}
+#profile h3{font-size:16px}
+#profile p{margin:4px 0 8px}
+#profile details>p,#profile details>form{margin:12px 14px}
+#issue-code{margin:0 14px 12px}
+#sample-code:not(:empty){display:block;margin:0 14px 14px;font-family:monospace;overflow-wrap:anywhere}
+.bottom-nav{
+  display:block;position:fixed;z-index:2;bottom:var(--tabs-bottom);
+  left:var(--content-left);right:var(--content-right);margin-inline:auto;
+  max-width:calc(var(--app-width) - var(--content-left) - var(--content-right));
+  border-radius:16px;
+  background:rgb(255 247 212 / .65);box-shadow:0 2px 6px #795f3809;
+}
+.bottom-tabs{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-height:var(--tabs-height);
+  padding:4px 8px;
+}
+.bottom-tabs [role=tab]{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  width:100%;min-width:0;min-height:48px;padding:2px;border:0;border-radius:12px;
+  background:transparent;color:#685f55;font-size:12px;line-height:1.3;font-weight:600;
+}
+.bottom-tabs [aria-selected=true]{color:#24574e}
+.tab-symbol{
+  --icon-accent:#51ae9b;
+  position:relative;isolation:isolate;display:block;width:1em;height:1em;margin-block:2px;
+  color:#d7c4f1;font:400 24px/1 "Material Symbols Rounded Filled";
+  font-feature-settings:"liga";white-space:nowrap;letter-spacing:0;direction:ltr;
+  -webkit-font-smoothing:antialiased;pointer-events:none;
+}
+.tab-symbol::before,.tab-symbol::after{content:attr(data-symbol);position:absolute;inset:0}
+.tab-symbol::after{color:var(--icon-accent);opacity:0;transition:opacity 150ms ease-out}
+.bottom-tabs [aria-selected=true] .tab-symbol::after{opacity:1}
+#tab-tasks .tab-symbol::after{
+  content:"";inset:31% 25% 32%;z-index:-1;background:var(--icon-accent);
+}
+#tab-categories .tab-symbol::after{clip-path:inset(51% 4% 4% 51%)}
+#tab-profile .tab-symbol::after{clip-path:inset(12% 18% 48% 18%)}
+.bottom-tabs [aria-selected=false]:hover{color:#24574e}
+@media(prefers-reduced-motion:reduce){.tab-symbol::after,#category-list.sorting li{transition:none}}
+.glass{
+  --ink:#292d42;
+  --mint:#8be4d1;
+  --frost:linear-gradient(124deg,#ffffffa8,#ffffff5c);
+  --edge:1px solid #ffffffc9;
+  --shadow:inset 0 1px 1px #fff, inset 0 -1px 2px #fff6,0 6px 20px #45488a0d,0 1px 3px #46488709;
+}
+.glass body{
+  color:var(--ink);
+  letter-spacing:-.02em;
+  word-break:keep-all;
+}
+.glass :is(#calendar,#groups section,.bottom-nav,#category-list li,#nickname-form,#profile details,dialog,#task-actions){
+  background:var(--frost);
+  border:var(--edge);border-radius:22px;box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+  backdrop-filter:blur(18px) saturate(135%);
+}
+.glass dialog,.glass #task-actions{background:#f9f9ffea}
+.glass dialog::backdrop{background:#35355338;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.glass .calendar-toolbar{padding-inline:2px}
+.glass .month-controls{gap:6px}
+.glass .month-controls button{width:30px;height:30px;border-radius:50%;background:#ffffff75;box-shadow:inset 0 1px 1px white}
+.glass #month{font-size:17px;letter-spacing:-.03em}
+.glass #days>span{font-weight:600;color:#60647b}
+.glass #days button{font-size:15px}
+.glass #days :is(.saturday,span.saturday){color:#395da4}
+.glass #days :is(.sunday,.holiday){color:#b33958}
+.glass #days .numeral{border-radius:50%;height:30px;width:30px}
+.glass #days [aria-pressed=true] .numeral{
+  background:linear-gradient(150deg,#ffef9b,#ffdb58);color:#49391e;
+  box-shadow:inset 0 1px 2px #fff9,0 2px 6px #c99b2640;
+}
+.glass #days .markers{font-size:10px}
+.glass #groups h2{font-size:14px;font-weight:650;line-height:1.5;color:#50506c}
+.glass #groups section{padding:10px 14px 8px}
+.glass #groups section>div{min-height:36px}
+.glass #groups li{padding:0}
+.glass #groups li+li{border-top:1px solid #58548416}
+.glass #groups li>button.task-text{font-size:16px;letter-spacing:-.025em}
+.glass #groups li>button:is(.task-grip,.task-options){width:32px;color:#686984}
+.glass #groups input[type=checkbox]{
+  margin-left:2px;border-radius:50%;background:#ffffff8c;border:1.5px solid #77859a;
+  box-shadow:inset 0 1px 2px #586a8e1c;
+}
+.glass #groups input:checked{background:var(--mint);border-color:#4ba997}
+.glass #groups input:checked+.task-text{color:#64657b}
+.glass .arrows .open-task,.glass #tasks-empty .open-task .material-symbol{
+  color:#235f5a;background:linear-gradient(145deg,#edfffb,#a0ebde);
+  box-shadow:inset 0 1px 1px white,0 2px 5px #457d8226;
+}
+.glass .arrows .open-task .material-symbol{font-size:20px}
+.glass #tasks-empty .open-task{box-shadow:none}
+.glass .bottom-nav{
+  border-radius:24px;background:linear-gradient(115deg,#ffffffea,#f8f6ffd9);
+  -webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);
+  box-shadow:inset 0 1px 1px white,0 6px 26px #48477926;
+}
+.glass .bottom-tabs{padding:4px;gap:4px}
+.glass .bottom-tabs [role=tab]{color:#5f6077;border-radius:19px}
+.glass .bottom-tabs [aria-selected=true]{color:#1b5b51}
+.glass #groups input[type=text],.glass #category-list li input,.glass #profile label :is(input,select),
+.glass #first-task-category,.glass dialog input[type=text],.glass dialog .icon-trigger,
+.glass #category-list .icon-trigger,.glass #move-other-day,.glass #reschedule-calendar{
+  background:#ffffffad;border:1px solid #b9bfd980;color:var(--ink);border-radius:12px;
+}
+.glass #add,.glass #profile #enter-code>summary{background:#f4ecffb8;color:#553e78}
+.glass #profile details>summary{background:#ffe4dfaa}
+.glass #groups form button,.glass .dialog-confirm,.glass #profile form button,.glass #issue-code{
+  background:#b2f0e3;color:#1b564e;border-radius:12px;
+}
+.glass :is(button,input,select):focus-visible{outline:2px solid #386d93;outline-offset:2px}
+.glass button:disabled{cursor:default;opacity:.6}
+@media(hover:hover){
+  .glass #days button:hover .numeral,.glass .arrows .open-task:hover,.glass .month-controls button:hover{box-shadow:inset 0 1px white,0 2px 6px #55528930}
+  .glass #days button[aria-pressed=false]:hover .numeral{background:#fff9}
+}
+@media(prefers-reduced-transparency:reduce){
+  .glass :is(#calendar,#groups section,.bottom-nav,#category-list li,#nickname-form,#profile details,dialog,#task-actions){
+    background:white;-webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass :is(#calendar,#groups section,.bottom-nav,#category-list li,#nickname-form,#profile details,dialog,#task-actions){background:white}
+}
 </style>
-<main><header><h1 aria-label="Things To Do"><svg class="wordmark" viewBox="0 0 297 55" aria-hidden="true"><path fill="#ee746c" transform="translate(2 2)" fill-rule="evenodd" d="M0 3L27 2 26 7 17 8 16 40 9 41 10 8 0 9Z"/><path fill="#ee746c" transform="translate(32 2)" fill-rule="evenodd" d="M2 1L8 0 8 18Q23 7 24 23L23 40 17 41 18 24Q18 16 8 23L7 41 1 41Z"/><path fill="#ee746c" transform="translate(59 2)" fill-rule="evenodd" d="M3 14L9 13 8 40 2 41Z M3 3Q12 -1 10 8L3 9Z"/><path fill="#ee746c" transform="translate(72 2)" fill-rule="evenodd" d="M2 15L8 14 8 19Q22 7 24 23L23 40 17 41 18 24Q18 16 8 24L7 41 1 41Z"/><path fill="#ee746c" transform="translate(99 2)" fill-rule="evenodd" d="M18 14L24 13 23 38Q23 55 5 50L5 46Q18 49 17 37C-4 45 -4 12 12 14Q15 14 18 16Z M12 19C5 19 5 34 12 34Q18 34 18 23 17 19 12 19Z"/><path fill="#ee746c" transform="translate(126 2)" fill-rule="evenodd" d="M19 15L18 20Q7 16 8 23Q9 25 14 27C27 34 16 46 2 40L3 35Q17 40 15 33Q14 31 8 29C-4 24 3 10 19 15Z"/><path fill="#28aaa6" transform="translate(161 2)" fill-rule="evenodd" d="M0 3L27 2 26 7 17 8 16 40 9 41 10 8 0 9Z"/><path fill="#28aaa6" transform="translate(191 2)" fill-rule="evenodd" d="M13 13C30 11 28 41 12 41 -3 42 -4 15 13 13Z M12 18C6 19 7 37 13 36 20 35 19 17 12 18Z"/><path fill="#a078d5" transform="translate(230 2)" fill-rule="evenodd" d="M2 2C36 -2 38 42 1 41Z M10 8L9 35C26 34 27 10 10 8Z"/><path fill="#a078d5" transform="translate(263 2)" fill-rule="evenodd" d="M13 13C30 11 28 41 12 41 -3 42 -4 15 13 13Z M12 18C6 19 7 37 13 36 20 35 19 17 12 18Z"/></svg><svg class="smile" aria-hidden="true" viewBox="0 0 60 56" fill="none"><path d="M51 28c0 14-10 22-24 21C13 48 5 39 6 26 7 13 17 6 30 7c14 1 23 10 21 21Z" fill="#ffdf62"/><g stroke="#705331" stroke-linecap="round" stroke-width="3"><path d="m20 21 .3 2m15-3 .2 2M16 30q12 17 25-2"/></g></svg></h1><button id="profile-open" aria-haspopup="dialog"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c0-7.5 15-7.5 15 0"/></svg>프로필</button><div class="calendar-toolbar"><div class="month-controls"><button id="prev" aria-label="이전 달"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><strong id="month" aria-live="polite"></strong><button id="next" aria-label="다음 달"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div><nav><button id="add"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>카테고리</button><button id="settings"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6m5 0h7M3 17h10m5 0h3"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>카테고리 설정</button></nav></div></header><section id="calendar" aria-label="월간 캘린더"><div id="days"></div></section><div id="list-date"><h2 id="selected-date"></h2></div><div id="groups" aria-labelledby="selected-date"></div><p id="notice" role="status"></p></main>
-<template id="edit-pencil"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20Z"/></svg></template>
-<dialog id="profile" aria-labelledby="profile-heading">
-<header><h2 id="profile-heading">내 프로필</h2></header>
-<form id="nickname-form"><label><select id="avatar" aria-label="프로필 이모지"><option>🐶</option><option>🐱</option><option>🐰</option><option>🐻</option><option>🐼</option><option>🦊</option><option>🐯</option><option>🐨</option><option>🐹</option><option>🐧</option><option>🐸</option><option>🦁</option></select></label>
-<label><input aria-label="닉네임 (선택)" id="nickname" type="text" maxlength="24" placeholder="닉네임을 적어주세요!"></label></form>
-<h3>내 투두 연결</h3><p id="sync-description" role="status">개인 코드로 폰과 맥의 할 일 및 카테고리를 연결하세요. 프로필은 기기별로 저장돼요.</p>
-<details id="make-code"><summary>이 기기에서 코드 만들기</summary><p>개인 코드는 내 투두를 여는 열쇠예요. 본인만 보관해 주세요.</p><button id="issue-code" type="button">개인 코드 보기 · 발급</button><output id="sample-code"></output></details>
-<details id="enter-code"><summary>기존 코드 입력하기</summary><form id="code-form"><label>개인 코드<input type="text" required autocomplete="off" spellcheck="false" placeholder="개인 코드 입력"></label><button>이 기기 연결하기</button></form></details>
-<p id="profile-status" role="status"></p><footer><button type="button" id="profile-close">닫기</button><button type="submit" form="nickname-form" class="dialog-confirm">확인</button></footer></dialog>
+<main>
+  <header class="app-header"><h1 aria-label="Things To Do"><svg class="wordmark" viewBox="0 0 297 55" aria-hidden="true"><path fill="#ee746c" transform="translate(2 2)" fill-rule="evenodd" d="M0 3L27 2 26 7 17 8 16 40 9 41 10 8 0 9Z"/><path fill="#ee746c" transform="translate(32 2)" fill-rule="evenodd" d="M2 1L8 0 8 18Q23 7 24 23L23 40 17 41 18 24Q18 16 8 23L7 41 1 41Z"/><path fill="#ee746c" transform="translate(59 2)" fill-rule="evenodd" d="M3 14L9 13 8 40 2 41Z M3 3Q12 -1 10 8L3 9Z"/><path fill="#ee746c" transform="translate(72 2)" fill-rule="evenodd" d="M2 15L8 14 8 19Q22 7 24 23L23 40 17 41 18 24Q18 16 8 24L7 41 1 41Z"/><path fill="#ee746c" transform="translate(99 2)" fill-rule="evenodd" d="M18 14L24 13 23 38Q23 55 5 50L5 46Q18 49 17 37C-4 45 -4 12 12 14Q15 14 18 16Z M12 19C5 19 5 34 12 34Q18 34 18 23 17 19 12 19Z"/><path fill="#ee746c" transform="translate(126 2)" fill-rule="evenodd" d="M19 15L18 20Q7 16 8 23Q9 25 14 27C27 34 16 46 2 40L3 35Q17 40 15 33Q14 31 8 29C-4 24 3 10 19 15Z"/><path fill="#28aaa6" transform="translate(161 2)" fill-rule="evenodd" d="M0 3L27 2 26 7 17 8 16 40 9 41 10 8 0 9Z"/><path fill="#28aaa6" transform="translate(191 2)" fill-rule="evenodd" d="M13 13C30 11 28 41 12 41 -3 42 -4 15 13 13Z M12 18C6 19 7 37 13 36 20 35 19 17 12 18Z"/><path fill="#a078d5" transform="translate(230 2)" fill-rule="evenodd" d="M2 2C36 -2 38 42 1 41Z M10 8L9 35C26 34 27 10 10 8Z"/><path fill="#a078d5" transform="translate(263 2)" fill-rule="evenodd" d="M13 13C30 11 28 41 12 41 -3 42 -4 15 13 13Z M12 18C6 19 7 37 13 36 20 35 19 17 12 18Z"/></svg><svg class="smile" aria-hidden="true" viewBox="0 0 60 56" fill="none"><path d="M51 28c0 14-10 22-24 21C13 48 5 39 6 26 7 13 17 6 30 7c14 1 23 10 21 21Z" fill="#ffdf62"/><g stroke="#705331" stroke-linecap="round" stroke-width="3"><path d="m20 21 .3 2m15-3 .2 2M16 30q12 17 25-2"/></g></svg></h1></header>
+
+  <div id="tasks-panel" class="app-panel" role="tabpanel" aria-labelledby="tab-tasks">
+    <div class="calendar-toolbar">
+      <div class="month-controls">
+        <button id="prev" type="button" aria-label="이전 달"><span class="material-symbol" aria-hidden="true">chevron_left</span></button>
+        <strong id="month" aria-live="polite"></strong>
+        <button id="next" type="button" aria-label="다음 달"><span class="material-symbol" aria-hidden="true">chevron_right</span></button>
+      </div>
+    </div>
+    <section id="calendar" aria-label="월간 캘린더"><div id="days"></div></section>
+    <div id="groups" role="region"></div>
+    <section id="tasks-empty" aria-labelledby="tasks-empty-title" hidden>
+      <div>
+        <h2 id="tasks-empty-title">할 일을 추가해주세요!</h2>
+        <span class="arrows"><button id="first-task-toggle" class="open-task" type="button" aria-label="할 일 추가" aria-expanded="false" aria-controls="first-task-form"><span class="material-symbol" aria-hidden="true">add</span></button></span>
+      </div>
+      <form id="first-task-form" hidden>
+        <select id="first-task-category" aria-label="카테고리" hidden></select>
+        <div class="first-task-entry">
+          <input id="first-task-input" type="text" aria-label="할 일" placeholder="할 일 적기" required>
+          <button type="submit" class="dialog-confirm">추가</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div id="manage" class="app-panel" role="tabpanel" aria-labelledby="tab-categories" hidden>
+    <div class="panel-heading">
+      <h2>카테고리</h2>
+      <button id="add" type="button" aria-haspopup="dialog"><span class="material-symbol" aria-hidden="true">add</span>카테고리 추가</button>
+    </div>
+    <ul id="category-list"></ul>
+    <p id="categories-empty" hidden>추가한 카테고리가 없어요.</p>
+    <div id="category-actions" class="panel-actions" hidden>
+      <button id="reset-categories" type="button">취소</button>
+      <button id="commit" type="button" class="dialog-confirm">저장</button>
+    </div>
+  </div>
+
+  <div id="profile" class="app-panel" role="tabpanel" aria-labelledby="tab-profile" hidden>
+    <div class="panel-heading"><h2>내 프로필</h2></div>
+    <form id="nickname-form">
+      <label>프로필 이모지
+        <select id="avatar"><option>🐶</option><option>🐱</option><option>🐰</option><option>🐻</option><option>🐼</option><option>🦊</option><option>🐯</option><option>🐨</option><option>🐹</option><option>🐧</option><option>🐸</option><option>🦁</option></select>
+      </label>
+      <label>닉네임
+        <input id="nickname" type="text" maxlength="24" placeholder="닉네임을 적어주세요!">
+      </label>
+      <button type="submit" class="dialog-confirm">저장</button>
+    </form>
+    <h3>내 투두 연결</h3>
+    <p id="sync-description" role="status">개인 코드로 폰과 맥의 할 일 및 카테고리를 연결해요.</p>
+    <details id="make-code">
+      <summary>이 기기에서 코드 만들기</summary>
+      <p>개인 코드는 내 투두를 여는 열쇠예요. 본인만 보관해 주세요.</p>
+      <button id="issue-code" type="button">개인 코드 보기 · 발급</button>
+      <output id="sample-code"></output>
+    </details>
+    <details id="enter-code">
+      <summary>기존 코드 입력하기</summary>
+      <form id="code-form">
+        <label>개인 코드<input type="text" autocomplete="off" spellcheck="false" placeholder="개인 코드 입력" required></label>
+        <button type="submit">이 기기 연결하기</button>
+      </form>
+    </details>
+  </div>
+
+  <p id="notice" role="status"></p>
+</main>
+<nav class="bottom-nav" aria-label="주 메뉴">
+  <div class="bottom-tabs" role="tablist" aria-label="화면">
+    <button id="tab-tasks" type="button" role="tab" aria-controls="tasks-panel" aria-selected="true">
+      <span class="tab-symbol" data-symbol="assignment_turned_in" aria-hidden="true"></span><span>할 일</span>
+    </button>
+    <button id="tab-categories" type="button" role="tab" aria-controls="manage" aria-selected="false" tabindex="-1">
+      <span class="tab-symbol" data-symbol="category" aria-hidden="true"></span><span>카테고리</span>
+    </button>
+    <button id="tab-profile" type="button" role="tab" aria-controls="profile" aria-selected="false" tabindex="-1">
+      <span class="tab-symbol" data-symbol="person" aria-hidden="true"></span><span>프로필</span>
+    </button>
+  </div>
+</nav>
 <dialog id="create" aria-labelledby="createTitle">
   <h2 id="createTitle">카테고리 추가</h2>
   <form id="create-category-form">
@@ -185,21 +661,37 @@ main>header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:ce
     <button type="submit" form="create-category-form" class="dialog-confirm">추가</button>
   </footer>
 </dialog>
-<dialog id="manage" aria-labelledby="manageTitle"><h2 id="manageTitle">카테고리 설정</h2><ul></ul><footer><button class="cancel">취소</button><button id="commit" class="dialog-confirm">저장</button></footer></dialog>
 <dialog id="task-actions" aria-labelledby="task-actions-title" aria-describedby="action-task-name">
   <header>
     <div><h2 id="task-actions-title">할 일 설정</h2><p id="action-task-name"></p></div>
     <div class="task-action-buttons">
       <button id="remove-task" type="button" aria-label="할 일 삭제" title="할 일 삭제"></button>
-      <button id="action-close" type="button" aria-label="닫기" autofocus><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <button id="action-close" type="button" aria-label="닫기" autofocus><span class="material-symbol" aria-hidden="true">close</span></button>
     </div>
   </header>
   <div id="task-settings-panel">
-    <button id="move-tomorrow" type="button">
-      <span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-11 6h5m-2-2 2 2-2 2"/></svg>내일하기</span>
-      <span id="tomorrow-date"></span>
+    <button id="move-today" class="task-move-button" type="button" aria-describedby="today-note">
+      <span><span class="material-symbol" aria-hidden="true">calendar_month</span>오늘하기</span>
+      <span id="today-date" class="task-move-date"></span>
     </button>
-    <p id="tomorrow-note" hidden></p>
+    <p id="today-note" class="task-move-note" aria-live="polite" hidden></p>
+    <button id="move-tomorrow" class="task-move-button" type="button" aria-describedby="tomorrow-note">
+      <span><span class="material-symbol" aria-hidden="true">calendar_month</span>내일하기</span>
+      <span id="tomorrow-date" class="task-move-date"></span>
+    </button>
+    <p id="tomorrow-note" class="task-move-note" aria-live="polite"></p>
+    <button id="move-other-day" class="task-move-button" type="button" aria-expanded="false" aria-controls="reschedule-calendar">
+      <span><span class="material-symbol" aria-hidden="true">calendar_month</span>다른 날 하기</span>
+      <span class="material-symbol" aria-hidden="true">expand_more</span>
+    </button>
+    <div id="reschedule-calendar" role="group" aria-label="옮길 날짜 선택" hidden>
+      <div class="month-controls">
+        <button id="reschedule-prev" type="button" aria-label="이전 달"><span class="material-symbol" aria-hidden="true">chevron_left</span></button>
+        <strong id="reschedule-month" aria-live="polite"></strong>
+        <button id="reschedule-next" type="button" aria-label="다음 달"><span class="material-symbol" aria-hidden="true">chevron_right</span></button>
+      </div>
+      <div id="reschedule-days"></div>
+    </div>
     <form id="routine-form">
       <fieldset>
         <legend>루틴 설정</legend>
@@ -241,18 +733,23 @@ main>header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:ce
     </footer>
   </div>
 </dialog>
-<template id="category"><section><div><h2></h2><span class="arrows"><button class="open-task" aria-expanded="false"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="grip" title="끌어서 이동 · 키보드 ↑ ↓"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="1.75" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.75" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.75" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.75" fill="currentColor" stroke="none"/></svg></button></span></div><ul></ul><form hidden><input type="text" placeholder="할 일 적기" required><button>추가</button></form></section></template>
+<template id="category"><section><div><h2></h2><span class="arrows"><button class="open-task" aria-expanded="false"><span class="material-symbol" aria-hidden="true">add</span></button></span></div><ul></ul><form hidden><input type="text" placeholder="할 일 적기" required><button>추가</button></form></section></template>
 <template id="task-editor"><form class="task-editor"><input type="text" aria-label="할 일 내용 수정" required><button type="submit">저장</button><button type="button">취소</button></form></template>
 <template id="task-tools">
-  <button type="button" class="task-options" aria-haspopup="dialog" title="할 일 설정"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></button>
-  <button type="button" class="task-grip" title="끌어서 이동 · 키보드 ↑ ↓"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12M6 12h12M6 16h12"/></svg></button>
+  <button type="button" class="task-options" aria-haspopup="dialog" title="할 일 설정"><span class="material-symbol" aria-hidden="true">more_horiz</span></button>
+  <button type="button" class="task-grip" title="끌어서 이동 · 키보드 ↑ ↓"><span class="material-symbol" aria-hidden="true">drag_handle</span></button>
 </template>
-<template id="repeat-icon"><span class="task-repeat" title="루틴" role="img" aria-label="루틴"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a5 5 0 0 1 5-5h10m-3-3 3 3-3 3m4 4a5 5 0 0 1-5 5H5m3 3-3-3 3-3"/></svg></span></template>
+<template id="repeat-icon"><span class="task-repeat" title="루틴" role="img" aria-label="루틴"><span class="material-symbol" aria-hidden="true">repeat</span></span></template>
 <template id="task"><li><input type="checkbox"><button type="button" class="task-text"></button></li></template>
-<template id="trash-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15M9 6.5v-2h6v2m-9 0 .9 13h10.2l.9-13M10 10v6m4-6v6"/></svg></template>
+<template id="trash-icon"><span class="material-symbol" aria-hidden="true">delete</span></template>
 <script>
 const key='personal-todo-v1';
 const groups=document.querySelector('#groups');
+const tasksEmpty=document.querySelector('#tasks-empty');
+const firstTaskToggle=document.querySelector('#first-task-toggle');
+const firstTaskForm=document.querySelector('#first-task-form');
+const firstTaskInput=document.querySelector('#first-task-input');
+const firstTaskCategory=document.querySelector('#first-task-category');
 const notice=document.querySelector('#notice');
 let data=[];
 try{
@@ -355,7 +852,6 @@ const yearlyHolidays={
 };
 const calendar=document.querySelector('#calendar');
 const days=document.querySelector('#days');
-const dateTitle=document.querySelector('#selected-date');
 const dateFormat=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'short'});
 let visibleMonth=selected;
 
@@ -410,9 +906,13 @@ function chooseDate(date){
   renderTasks();
 }
 function renderTasks(){
-  dateTitle.textContent=dateFormat.format(selected)+' 할 일';
+  const empty=!data.some(group=>group.items.length || group.routines?.length);
+  tasksEmpty.hidden=!empty;
+  groups.hidden=empty;
+  groups.setAttribute('aria-label',dateFormat.format(selected)+' 할 일');
   groups.replaceChildren();
-  data.forEach(appendGroup);
+  if(empty && !firstTaskForm.hidden)renderFirstTaskCategories();
+  if(!empty)data.forEach(appendGroup);
 }
 function renderCalendar(){
   const today=dayKey(new Date());
@@ -551,8 +1051,14 @@ const removeTask=document.querySelector('#remove-task');
 const routineForm=document.querySelector('#routine-form');
 const weekdays=document.querySelector('#routine-weekdays');
 const routineNote=document.querySelector('#routine-note');
-const tomorrowButton=document.querySelector('#move-tomorrow');
-const tomorrowNote=document.querySelector('#tomorrow-note');
+const dateShortcuts=[
+  {offset:0,name:'오늘',button:document.querySelector('#move-today'),label:document.querySelector('#today-date'),note:document.querySelector('#today-note')},
+  {offset:1,name:'내일',button:document.querySelector('#move-tomorrow'),label:document.querySelector('#tomorrow-date'),note:document.querySelector('#tomorrow-note')},
+];
+const otherDayButton=document.querySelector('#move-other-day');
+const rescheduleCalendar=document.querySelector('#reschedule-calendar');
+const rescheduleMonthLabel=document.querySelector('#reschedule-month');
+const rescheduleDays=document.querySelector('#reschedule-days');
 const routineDays=Array.from('일월화수목금토',(day,index)=>{
   const label=document.createElement('label');
   const input=document.createElement('input');
@@ -566,6 +1072,8 @@ const routineDays=Array.from('일월화수목금토',(day,index)=>{
 });
 let activeTask;
 let actionTrigger;
+let dateShortcutTimer;
+let rescheduleMonth;
 document.querySelector('#action-close').onclick=()=>actions.close();
 removeTask.append(document.querySelector('#trash-icon').content.cloneNode(true));
 actions.addEventListener('click',event=>{
@@ -575,21 +1083,28 @@ actions.addEventListener('click',event=>{
 });
 actions.addEventListener('close',()=>{
   if(actions.open)return;
+  clearTimeout(dateShortcutTimer);
   if(actionTrigger?.isConnected)actionTrigger.focus({preventScroll:true});
-  else groups.querySelector('.open-task')?.focus({preventScroll:true});
+  else (groups.querySelector('.open-task') || firstTaskToggle).focus({preventScroll:true});
   activeTask=null;
   actionTrigger=null;
 });
 actions.addEventListener('cancel',event=>{
-  if(deletePanel.hidden)return;
-  event.preventDefault();
-  returnToTaskSettings();
+  if(!deletePanel.hidden){
+    event.preventDefault();
+    returnToTaskSettings();
+  }else if(!rescheduleCalendar.hidden){
+    event.preventDefault();
+    setRescheduleOpen(false);
+    otherDayButton.focus();
+  }
 });
 function setDeleteMode(open){
   actionsTitle.textContent=open?'루틴 삭제':'할 일 설정';
   settingsPanel.hidden=open;
   removeTask.hidden=open;
   deletePanel.hidden=!open;
+  if(open)setRescheduleOpen(false);
 }
 function returnToTaskSettings(){
   setDeleteMode(false);
@@ -617,6 +1132,70 @@ function truncateRoutine(group,rule,from,keepItem){
   });
   group.items=group.items.filter(item=>item===keepItem || item.date<from || !affected.has(item.routineId));
 }
+function hasDestinationRoutine(group,item,destination){
+  return !item.done && item.routineId && itemsOn(group,destination).some(next=>next.routineId===item.routineId);
+}
+function showDateShortcuts(){
+  const {group,item}=activeTask;
+  const now=new Date();
+  for(const {offset,name,button,label,note} of dateShortcuts){
+    const destination=shifted(now,offset);
+    button.value=dayKey(destination);
+    button.disabled=item.date===button.value;
+    label.textContent=dateFormat.format(destination);
+    if(button.disabled){
+      note.textContent='이미 '+name+' 목록에 있어요.';
+    }else if(hasDestinationRoutine(group,item,destination)){
+      note.textContent=name+' 목록에 있는 같은 루틴으로 이어져요.';
+    }else{
+      note.textContent=offset===1?'이 할 일을 내일 목록으로 옮겨요.':'';
+    }
+    note.hidden=!note.textContent;
+  }
+  clearTimeout(dateShortcutTimer);
+  const midnight=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+  dateShortcutTimer=setTimeout(showDateShortcuts,midnight-now);
+}
+function renderRescheduleCalendar(){
+  const today=dayKey(new Date());
+  const count=daysInMonth(rescheduleMonth);
+  rescheduleMonthLabel.textContent=rescheduleMonth.toLocaleDateString('ko-KR',{year:'numeric',month:'long'});
+  rescheduleDays.replaceChildren();
+  for(const weekday of '일월화수목금토'){
+    const label=document.createElement('span');
+    label.textContent=weekday;
+    rescheduleDays.append(label);
+  }
+  for(let number=1;number<=count;number++){
+    const date=shifted(rescheduleMonth,number-1);
+    const stamp=dayKey(date);
+    const button=document.createElement('button');
+    button.type='button';
+    button.dataset.destination=stamp;
+    button.textContent=number;
+    button.disabled=stamp===activeTask.item.date;
+    const label=date.toLocaleDateString('ko-KR',{dateStyle:'full'});
+    button.setAttribute('aria-label',button.disabled?label+' · 현재 할 일 날짜':label);
+    if(stamp===today)button.setAttribute('aria-current','date');
+    if(date.getDay()===0)button.classList.add('sunday');
+    if(date.getDay()===6)button.classList.add('saturday');
+    if(number===1)button.style.gridColumnStart=String(date.getDay()+1);
+    button.onclick=()=>moveActiveTask(date);
+    rescheduleDays.append(button);
+  }
+}
+function setRescheduleOpen(open){
+  otherDayButton.setAttribute('aria-expanded',String(open));
+  rescheduleCalendar.hidden=!open;
+  if(open)renderRescheduleCalendar();
+}
+otherDayButton.onclick=()=>setRescheduleOpen(rescheduleCalendar.hidden);
+function changeRescheduleMonth(delta){
+  rescheduleMonth=monthlyDate(rescheduleMonth,delta);
+  renderRescheduleCalendar();
+}
+document.querySelector('#reschedule-prev').onclick=()=>changeRescheduleMonth(-1);
+document.querySelector('#reschedule-next').onclick=()=>changeRescheduleMonth(1);
 function openTaskActions(group,item,trigger){
   activeTask={group,item,date:selected};
   actionTrigger=trigger;
@@ -626,14 +1205,9 @@ function openTaskActions(group,item,trigger){
   removeTask.title=deleteLabel;
   removeTask.setAttribute('aria-label',deleteLabel);
   document.querySelector('#action-task-name').textContent=group.emoji+' '+item.text;
-  const today=new Date();
-  const tomorrow=shifted(today,1);
-  const canMove=item.date===dayKey(today) && !item.done;
-  tomorrowButton.hidden=!canMove;
-  tomorrowNote.hidden=!canMove;
-  document.querySelector('#tomorrow-date').textContent=dateFormat.format(tomorrow);
-  const existing=rule && itemsOn(group,tomorrow).some(next=>next.routineId===rule.id);
-  tomorrowNote.textContent=existing?'내일 목록에 있는 같은 루틴으로 이어져요.':'오늘 목록에서 내일 목록으로 옮겨요.';
+  showDateShortcuts();
+  rescheduleMonth=monthlyDate(selected);
+  setRescheduleOpen(false);
   const frequency=ruleFrequency(rule);
   routineForm.elements.repeat.value=frequency;
   for(const input of routineDays){
@@ -693,22 +1267,33 @@ routineForm.onsubmit=event=>{
   renderTasks();
   announce(frequency==='none'?'반복을 중지했어요.':'루틴을 저장했어요.');
 };
-tomorrowButton.onclick=()=>{
+for(const {button,offset} of dateShortcuts){
+  button.onclick=()=>{
+    const destination=shifted(new Date(),offset);
+    if(dayKey(destination)!==button.value){
+      showDateShortcuts();
+      return;
+    }
+    moveActiveTask(destination);
+  };
+}
+function moveActiveTask(destination){
   const {group,item}=activeTask;
-  const tomorrow=shifted(new Date(),1);
-  const existing=item.routineId && itemsOn(group,tomorrow).some(next=>next.routineId===item.routineId);
+  const stamp=dayKey(destination);
+  if(item.date===stamp)return;
+  const existing=hasDestinationRoutine(group,item,destination);
   skipOccurrence(group,item);
   if(existing)group.items=group.items.filter(other=>other!==item);
   else{
     delete item.routineId;
-    item.date=dayKey(tomorrow);
+    item.date=stamp;
     storeItem(group,item);
   }
   actions.close();
   save();
   renderTasks();
-  announce(dateFormat.format(tomorrow)+' 목록으로 옮겼어요.');
-};
+  announce(dateFormat.format(destination)+' 목록으로 옮겼어요.');
+}
 function deleteActiveTask(scope){
   const {group,item}=activeTask;
   if(scope==='future'){
@@ -884,6 +1469,11 @@ function appendTask(list,group,item){
   };
   list.append(row);
 }
+function addTask(group,text){
+  const item={id:makeId(),text,done:false,date:dayKey(selected)};
+  group.items.push(item);
+  return item;
+}
 function appendGroup(group){
   const section=document.querySelector('#category').content.firstElementChild.cloneNode(true);
   const heading=section.querySelector('h2');
@@ -907,35 +1497,65 @@ function appendGroup(group){
   field.onkeydown=event=>{
     if(event.key==='Escape')setOpen(false);
   };
-  const grip=section.querySelector('.grip');
-  grip.setAttribute('aria-label',group.name+' 순서 변경, 위아래 방향키로 이동');
-  attachSort(groups,section,grip,to=>{
-    const from=data.indexOf(group);
-    moveElement(groups,section,to);
-    data.splice(from,1);
-    data.splice(to,0,group);
-    save();
-  });
   itemsOn(group,selected).forEach(item=>appendTask(list,group,item));
   section.querySelector('form').onsubmit=event=>{
     event.preventDefault();
     const text=field.value.trim();
     if(!text)return;
-    const item={id:makeId(),text,done:false,date:dayKey(selected)};
-    group.items.push(item);
-    appendTask(list,group,item);
+    appendTask(list,group,addTask(group,text));
     field.value='';
     setOpen(false);
     save();
   };
   groups.append(section);
-  return toggle;
 }
 const create=document.querySelector('#create');
 const newIcon=picker('📌',()=>{});
 create.querySelector('form').prepend(newIcon);
-const manage=document.querySelector('#manage');
-const names=manage.querySelector('ul');
+const names=document.querySelector('#category-list');
+const categoryActions=document.querySelector('#category-actions');
+const categoryEmpty=document.querySelector('#categories-empty');
+let draft=[];
+let firstTaskGroup;
+function addCategory(name,emoji){
+  const group={name,emoji,items:[],userCreated:true};
+  data.push(group);
+  draft.push({group,name,emoji});
+  renderSettings();
+  return group;
+}
+function renderFirstTaskCategories(){
+  firstTaskCategory.replaceChildren(...data.map((group,index)=>new Option(group.emoji+' '+group.name,index)));
+  if(data.includes(firstTaskGroup))firstTaskCategory.value=String(data.indexOf(firstTaskGroup));
+  firstTaskCategory.hidden=data.length<2;
+}
+function setFirstTaskOpen(open){
+  firstTaskForm.hidden=!open;
+  firstTaskToggle.setAttribute('aria-expanded',String(open));
+  if(open){
+    renderFirstTaskCategories();
+    firstTaskInput.focus();
+  }else{
+    firstTaskToggle.focus();
+  }
+}
+firstTaskToggle.onclick=()=>setFirstTaskOpen(firstTaskForm.hidden);
+firstTaskCategory.onchange=()=>{firstTaskGroup=data[Number(firstTaskCategory.value)]};
+firstTaskForm.onkeydown=event=>{
+  if(event.key==='Escape')setFirstTaskOpen(false);
+};
+firstTaskForm.onsubmit=event=>{
+  event.preventDefault();
+  const text=firstTaskInput.value.trim();
+  if(!text)return;
+  const group=data[Number(firstTaskCategory.value)] || addCategory('오늘 할 일','📌');
+  const item=addTask(group,text);
+  firstTaskForm.reset();
+  setFirstTaskOpen(false);
+  save();
+  renderTasks();
+  groups.querySelector('[data-id="'+item.id+'"] .task-text')?.focus({preventScroll:true});
+};
 document.querySelectorAll('.cancel').forEach(button=>{
   button.onclick=()=>button.closest('dialog').close();
 });
@@ -950,44 +1570,76 @@ create.querySelector('form').onsubmit=event=>{
   const input=create.querySelector('input');
   const name=input.value.trim();
   if(!name){input.focus();return}
-  const group={name,emoji:newIcon.value,items:[],userCreated:true};
-  data.push(group);
+  addCategory(name,newIcon.value);
   create.close();
-  appendGroup(group).focus();
   save();
+  renderTasks();
 };
-let draft=[];
+function updateCategoryActions(){
+  categoryActions.hidden=draft.length===data.length && draft.every((entry,index)=>
+    entry.group===data[index] && entry.name===entry.group.name && entry.emoji===entry.group.emoji);
+  categoryEmpty.hidden=draft.length>0;
+}
+function resetCategories(){
+  draft=data.map(group=>({group,name:group.name,emoji:group.emoji}));
+  renderSettings();
+}
 function renderSettings(){
   names.replaceChildren();
-  draft.forEach((entry,index)=>{
+  draft.forEach(entry=>{
     const row=document.createElement('li');
     const input=document.createElement('input');
     input.type='text';
     input.value=entry.name;
-    input.setAttribute('aria-label','카테고리 이름 '+(index+1));
-    input.oninput=()=>{entry.name=input.value};
-    row.append(input,picker(entry.emoji,value=>{entry.emoji=value}));
-    function action(label,disabled,run){
-      const button=document.createElement('button');
-      button.append(document.querySelector('#trash-icon').content.cloneNode(true));
-      button.setAttribute('aria-label',entry.name+' '+label);
-      button.title=label;
-      button.disabled=disabled;
-      button.onclick=run;
-      row.append(button);
-    }
-    action('삭제',false,()=>{
-      if((entry.items.length || entry.routines?.length) && !confirm('저장하면 이 카테고리의 할 일과 루틴도 삭제돼요. 삭제할까요?'))return;
-      draft.splice(index,1);
-      renderSettings();
+    const icon=picker(entry.emoji,value=>{
+      entry.emoji=value;
+      updateCategoryActions();
     });
+    const grip=document.createElement('button');
+    grip.type='button';
+    grip.className='category-grip';
+    grip.title='끌어서 이동 · 키보드 ↑ ↓';
+    grip.innerHTML='<span class="material-symbol" aria-hidden="true">drag_indicator</span>';
+    const remove=document.createElement('button');
+    remove.type='button';
+    remove.className='category-delete';
+    remove.title='삭제';
+    remove.append(document.querySelector('#trash-icon').content.cloneNode(true));
+    function updateLabels(){
+      input.setAttribute('aria-label',(entry.name.trim() || '카테고리')+' 이름');
+      grip.setAttribute('aria-label',(entry.name.trim() || '카테고리')+' 순서 변경, 위아래 방향키로 이동');
+      remove.setAttribute('aria-label',(entry.name.trim() || '카테고리')+' 삭제');
+    }
+    updateLabels();
+    input.oninput=()=>{
+      entry.name=input.value;
+      updateLabels();
+      updateCategoryActions();
+    };
+    attachSort(names,row,grip,to=>{
+      const from=draft.indexOf(entry);
+      moveElement(names,row,to);
+      draft.splice(from,1);
+      draft.splice(to,0,entry);
+      updateCategoryActions();
+    });
+    remove.onclick=()=>{
+      const {group}=entry;
+      if((group.items.length || group.routines?.length) && !confirm('저장하면 이 카테고리의 할 일과 루틴도 삭제돼요. 삭제할까요?'))return;
+      const from=draft.indexOf(entry);
+      draft.splice(from,1);
+      renderSettings();
+      const next=names.children[Math.min(from,names.children.length-1)];
+      (next?.querySelector('input') || document.querySelector('#add')).focus();
+    };
+    row.append(icon,input,grip,remove);
     names.append(row);
   });
+  updateCategoryActions();
 }
-document.querySelector('#settings').onclick=()=>{
-  draft=data.map(group=>({...group}));
-  renderSettings();
-  manage.showModal();
+document.querySelector('#reset-categories').onclick=()=>{
+  resetCategories();
+  document.querySelector('#add').focus();
 };
 document.querySelector('#commit').onclick=()=>{
   const empty=draft.findIndex(entry=>!entry.name.trim());
@@ -999,54 +1651,60 @@ document.querySelector('#commit').onclick=()=>{
     field.setCustomValidity('');
     return;
   }
-  data=draft.map(entry=>({...entry,name:entry.name.trim()}));
+  data=draft.map(({group,name,emoji})=>Object.assign(group,{name:name.trim(),emoji}));
   save();
-  groups.replaceChildren();
-  data.forEach(appendGroup);
-  manage.close();
+  renderTasks();
+  resetCategories();
+  document.querySelector('#add').focus();
+  announce('카테고리를 저장했어요.');
 };
-const profile=document.querySelector('#profile');
 const profileKey='personal-todo-profile-v1';
-const profileStatus=document.querySelector('#profile-status');
 const nickname=document.querySelector('#nickname');
 const avatar=document.querySelector('#avatar');
-let identity={name:'',avatar:'🐶'};
-const profileButton=document.querySelector('#profile-open');
-function showProfile(){
-  const name=document.createElement('span');
-  name.className='profile-name';
-  name.textContent=identity.name || '내 프로필';
-  profileButton.replaceChildren(document.createTextNode(avatarEmoji()),name,
-    document.querySelector('#edit-pencil').content.cloneNode(true));
-  profileButton.setAttribute('aria-label',name.textContent+' 프로필 수정하기');
-}
-function avatarEmoji(){
-  return Array.from(avatar.options).some(option=>option.value===identity.avatar)?identity.avatar:'🐶';
-}
 try{
   const saved=JSON.parse(localStorage.getItem(profileKey));
-  if(saved){identity=saved;showProfile()}
+  if(saved){
+    nickname.value=saved.name || '';
+    avatar.value=saved.avatar;
+    if(avatar.selectedIndex<0)avatar.selectedIndex=0;
+  }
 }catch{}
-document.querySelector('#profile-open').onclick=()=>{
-  nickname.value=identity.name;
-  avatar.value=identity.avatar;
-  if(avatar.selectedIndex<0)avatar.selectedIndex=0;
-  profileStatus.textContent='';
-  document.querySelector('#code-form').reset();
-  profile.querySelectorAll('details').forEach(panel=>panel.open=false);
-  profile.showModal();
-};
-document.querySelector('#profile-close').onclick=()=>profile.close();
 document.querySelector('#nickname-form').onsubmit=event=>{
   event.preventDefault();
   const next={name:nickname.value.trim(),avatar:avatar.value};
   try{
     localStorage.setItem(profileKey,JSON.stringify(next));
-    identity=next;
-    showProfile();
-    profile.close();
-  }catch{profileStatus.textContent='이 브라우저에서 저장할 수 없어요.'}
+    nickname.value=next.name;
+    announce('프로필을 저장했어요.');
+  }catch{announce('이 브라우저에서 저장할 수 없어요.')}
 };
+
+const tabs=Array.from(document.querySelectorAll('.bottom-tabs [role=tab]'));
+function selectTab(tab){
+  if(tab.getAttribute('aria-selected')==='true')return;
+  for(const entry of tabs){
+    const selectedTab=entry===tab;
+    entry.setAttribute('aria-selected',String(selectedTab));
+    entry.tabIndex=selectedTab?0:-1;
+    document.getElementById(entry.getAttribute('aria-controls')).hidden=!selectedTab;
+  }
+  window.scrollTo(0,0);
+}
+tabs.forEach((tab,index)=>{
+  tab.onclick=()=>selectTab(tab);
+  tab.onkeydown=event=>{
+    const target={
+      ArrowLeft:tabs[(index+tabs.length-1)%tabs.length],
+      ArrowRight:tabs[(index+1)%tabs.length],
+      Home:tabs[0],
+      End:tabs.at(-1),
+    }[event.key];
+    if(!target)return;
+    event.preventDefault();
+    selectTab(target);
+    target.focus({preventScroll:true});
+  };
+});
 const syncKey='personal-todo-sync-v1';
 let link=null;
 try{link=JSON.parse(localStorage.getItem(syncKey)||'null')}catch{}
@@ -1126,13 +1784,24 @@ function acceptSnapshot(code,server,base){
   localStorage.setItem(syncKey,JSON.stringify(next));
   link=next;
   if(changed){
+    const categoryEdits=categoryActions.hidden?null:draft.map(({group,name,emoji})=>({...group,name,emoji}));
+    const rebased=categoryEdits && mergeRows(data,categoryEdits,merged);
     data=merged;
+    if(rebased){
+      const byId=new Map(data.map(group=>[group.id,group]));
+      draft=rebased.map(({id,name,emoji})=>({group:byId.get(id),name,emoji}));
+      renderSettings();
+    }else{
+      resetCategories();
+    }
     renderCalendar();
     renderTasks();
   }
 }
 function editing(){
-  return actions.open || document.querySelector('#manage').open || groups.querySelector('.moving,form:not([hidden])');
+  return actions.open || create.open || iconDialog.open || (!tasksEmpty.hidden && !firstTaskForm.hidden) ||
+    !categoryActions.hidden || names.matches(':focus-within') || names.querySelector('.moving') ||
+    groups.querySelector('.moving,form:not([hidden])');
 }
 async function sync(){
   if(!link || busy || document.hidden || editing())return;
@@ -1197,6 +1866,7 @@ setInterval(sync,15000);
 window.addEventListener('focus',sync);
 window.addEventListener('online',sync);
 if(link)labelSync('이 기기는 개인 코드로 연결돼 있어요.');
+resetCategories();
 save();
 renderTasks();
 </script>
