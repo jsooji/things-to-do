@@ -286,7 +286,8 @@ input[type=text]:focus{outline:3px solid #c8f478;outline-offset:1px;border-color
 #profile details>summary{padding:12px 14px;background:#ffe2db;color:#773f3a;cursor:pointer;font-weight:600}
 #profile #enter-code{border-color:#d7c4f1}#profile #enter-code>summary{background:#efe5ff;color:#614779}
 #profile details>p,#profile details>form{margin:12px 14px}
-#groups .task-editor{width:100%;margin:0;gap:6px}#groups .task-editor [type=button]{background:#f5f3ee;color:#595853}
+#groups .task-editor{width:100%;gap:6px}
+#groups form{margin-block:10px}
 #groups li>button.task-text{display:block;flex:1;min-width:0;width:auto;height:auto;min-height:36px;text-align:left;overflow-wrap:anywhere;color:var(--ink);font:inherit}#groups input:checked+.task-text{text-decoration:line-through;color:#74766f}
 /* Prototype controls inherit the calendar and card palette. */
 #calendar{touch-action:pan-y;overscroll-behavior-x:contain}
@@ -420,7 +421,7 @@ main:has(#tasks-panel:not([hidden]) > #tasks-empty:not([hidden])){
 #tasks-empty-title{color:#685f55;font-size:14px;font-weight:600;line-height:1.45;text-align:center}
 #tasks-empty .open-task{width:44px;height:44px;background:transparent}
 #tasks-empty .open-task .material-symbol{width:30px;height:30px;border-radius:50%;background:#c9f4e9;font-size:20px}
-#first-task-form{display:grid;gap:8px;width:min(100%,340px);margin:6px auto 0}
+#first-task-form{display:grid;gap:8px;width:min(100%,340px);margin:10px auto}
 .first-task-entry{display:flex;gap:6px}
 #first-task-category{justify-self:start;max-width:100%;background:#fffdf6;color:var(--ink)}
 #first-task-input{background:#fffdf6}
@@ -552,6 +553,14 @@ main:has(#tasks-panel:not([hidden]) > #tasks-empty:not([hidden])){
 .glass #groups form button,.glass .dialog-confirm,.glass #profile form button,.glass #issue-code{
   background:#b2f0e3;color:#1b564e;border-radius:12px;
 }
+:is(#groups form,.first-task-entry) :is(input[type=text],button){
+  height:44px;padding-block:0;
+}
+#groups form button.close-entry,.first-task-entry button.close-entry{
+  display:grid;place-items:center;width:44px;padding:0;
+  border-radius:12px;background:#ffffffad;color:#5f6077;border:1px solid #b9bfd980;
+}
+.close-entry .material-symbol{font-size:20px}
 .glass :is(button,input,select):focus-visible{outline:2px solid #386d93;outline-offset:2px}
 .glass button:disabled{cursor:default;opacity:.6}
 @media(hover:hover){
@@ -590,6 +599,7 @@ main:has(#tasks-panel:not([hidden]) > #tasks-empty:not([hidden])){
         <div class="first-task-entry">
           <input id="first-task-input" type="text" aria-label="할 일" placeholder="할 일 적기" required>
           <button type="submit" class="dialog-confirm">추가</button>
+          <button type="button" class="close-entry" aria-label="할 일 입력 닫기"><span class="material-symbol" aria-hidden="true">close</span></button>
         </div>
       </form>
     </section>
@@ -733,8 +743,8 @@ main:has(#tasks-panel:not([hidden]) > #tasks-empty:not([hidden])){
     </footer>
   </div>
 </dialog>
-<template id="category"><section><div><h2></h2><span class="arrows"><button class="open-task" aria-expanded="false"><span class="material-symbol" aria-hidden="true">add</span></button></span></div><ul></ul><form hidden><input type="text" placeholder="할 일 적기" required><button>추가</button></form></section></template>
-<template id="task-editor"><form class="task-editor"><input type="text" aria-label="할 일 내용 수정" required><button type="submit">저장</button><button type="button">취소</button></form></template>
+<template id="category"><section><div><h2></h2><span class="arrows"><button class="open-task" aria-expanded="false"><span class="material-symbol" aria-hidden="true">add</span></button></span></div><ul></ul><form hidden><input type="text" placeholder="할 일 적기" required><button type="submit">추가</button><button type="button" class="close-entry" aria-label="할 일 입력 닫기"><span class="material-symbol" aria-hidden="true">close</span></button></form></section></template>
+<template id="task-editor"><form class="task-editor"><input type="text" aria-label="할 일 내용 수정" required><button type="submit">저장</button><button type="button" class="close-entry" aria-label="할 일 수정 취소"><span class="material-symbol" aria-hidden="true">close</span></button></form></template>
 <template id="task-tools">
   <button type="button" class="task-options" aria-haspopup="dialog" title="할 일 설정"><span class="material-symbol" aria-hidden="true">more_horiz</span></button>
   <button type="button" class="task-grip" title="끌어서 이동 · 키보드 ↑ ↓"><span class="material-symbol" aria-hidden="true">drag_handle</span></button>
@@ -1474,6 +1484,17 @@ function addTask(group,text){
   group.items.push(item);
   return item;
 }
+function closeTaskEntry(form,toggle,restoreFocus=true){
+  form.hidden=true;
+  toggle.setAttribute('aria-expanded','false');
+  if(restoreFocus)toggle.focus();
+}
+document.addEventListener('click',event=>{
+  const toggle=document.querySelector('.open-task[aria-expanded="true"]');
+  if(!toggle || toggle.contains(event.target))return;
+  const form=toggle.closest('section').querySelector(':scope > form');
+  if(!form.contains(event.target))closeTaskEntry(form,toggle,false);
+},true);
 function appendGroup(group){
   const section=document.querySelector('#category').content.firstElementChild.cloneNode(true);
   const heading=section.querySelector('h2');
@@ -1488,12 +1509,13 @@ function appendGroup(group){
   const form=section.querySelector('form');
   toggle.setAttribute('aria-label',group.name+' 할 일 입력 열기 또는 닫기');
   function setOpen(open){
-    form.hidden=!open;
-    toggle.setAttribute('aria-expanded',String(open));
-    if(open)field.focus();
-    else toggle.focus();
+    if(!open)return closeTaskEntry(form,toggle);
+    form.hidden=false;
+    toggle.setAttribute('aria-expanded','true');
+    field.focus();
   }
   toggle.onclick=()=>setOpen(form.hidden);
+  form.querySelector('.close-entry').onclick=()=>setOpen(false);
   field.onkeydown=event=>{
     if(event.key==='Escape')setOpen(false);
   };
@@ -1530,16 +1552,14 @@ function renderFirstTaskCategories(){
   firstTaskCategory.hidden=data.length<2;
 }
 function setFirstTaskOpen(open){
-  firstTaskForm.hidden=!open;
-  firstTaskToggle.setAttribute('aria-expanded',String(open));
-  if(open){
-    renderFirstTaskCategories();
-    firstTaskInput.focus();
-  }else{
-    firstTaskToggle.focus();
-  }
+  if(!open)return closeTaskEntry(firstTaskForm,firstTaskToggle);
+  firstTaskForm.hidden=false;
+  firstTaskToggle.setAttribute('aria-expanded','true');
+  renderFirstTaskCategories();
+  firstTaskInput.focus();
 }
 firstTaskToggle.onclick=()=>setFirstTaskOpen(firstTaskForm.hidden);
+firstTaskForm.querySelector('.close-entry').onclick=()=>setFirstTaskOpen(false);
 firstTaskCategory.onchange=()=>{firstTaskGroup=data[Number(firstTaskCategory.value)]};
 firstTaskForm.onkeydown=event=>{
   if(event.key==='Escape')setFirstTaskOpen(false);
